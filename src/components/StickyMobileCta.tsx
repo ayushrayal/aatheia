@@ -5,11 +5,12 @@ interface StickyMobileCtaProps {
 }
 
 export function StickyMobileCta({ onOpenQuiz }: StickyMobileCtaProps) {
-  const [visible, setVisible] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [overGuide, setOverGuide] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setVisible(window.scrollY > window.innerHeight * 0.7);
+      setPastHero(window.scrollY > window.innerHeight * 0.7);
     };
 
     onScroll();
@@ -17,8 +18,29 @@ export function StickyMobileCta({ onOpenQuiz }: StickyMobileCtaProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Step aside while interactive content is on screen (the "What's inside"
+  // chapters and the "A closer look" carousel), so the bar never covers
+  // visuals, carousel controls or copy.
+  useEffect(() => {
+    const targets = [
+      document.querySelector('#inside .xs')?.parentElement,
+      document.querySelector('#visual-direction .sc'),
+    ].filter((el): el is HTMLElement => Boolean(el));
+    if (!targets.length || typeof IntersectionObserver === 'undefined') return;
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+        setOverGuide(visible.size > 0);
+      },
+      { rootMargin: '0px 0px -12% 0px' }
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className={`mob${visible ? ' on' : ''}`}>
+    <div className={`mob${pastHero && !overGuide ? ' on' : ''}`}>
       <button type="button" className="btn" onClick={onOpenQuiz}>
         Start your style quiz
       </button>

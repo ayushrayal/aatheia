@@ -4,9 +4,12 @@ export type CategoryVisualType =
   | 'image'
   | 'brow'
   | 'gallery'
+  | 'carousel'
+  | 'palette'
   | 'swatches'
   | 'accessory'
   | 'routine'
+  | 'skin'
   | 'fragrance';
 
 export interface GuideCategory {
@@ -16,11 +19,41 @@ export interface GuideCategory {
   image?: string;
   imageAlt?: string;
   objectPosition?: string;
+  /** CSS aspect-ratio override for single-image visuals, e.g. "2 / 1". */
+  aspect?: string;
   gallery?: Array<{
     src: string;
     alt: string;
     caption?: string;
+    /** 'contain' for product shots on white. */
+    fit?: 'cover' | 'contain';
   }>;
+  /** Cards for the swipeable carousel visual. */
+  slides?: Array<{
+    src: string;
+    alt: string;
+    caption?: string;
+    objectPosition?: string;
+    fit?: 'cover' | 'contain';
+  }>;
+  carouselRatio?: string;
+  carouselWidth?: string;
+  /** Colour combinations built only from `swatches`, shown one at a time. */
+  palettes?: Array<{
+    caption: string;
+    bands: Array<{ color: string; weight?: number }>;
+  }>;
+  /** Fragrance guide states (Everyday / Evening / Signature). */
+  fragranceStates?: Array<{
+    id: string;
+    label: string;
+    category: string;
+    heading: [string, string];
+    whyItFits: string;
+    whenToWear: string;
+    impression: string;
+  }>;
+  fragranceNote?: string;
   swatches?: string[];
   routineRows?: Array<{
     label: string;
@@ -39,8 +72,11 @@ export interface EditorialItem {
   id: string;
   src: string;
   alt: string;
-  caption: string;
-  variant?: 'tall' | 'wide' | 'standard';
+  /** Short card title. */
+  title: string;
+  /** Supporting line, taken from the matching guide chapter. */
+  text: string;
+  objectPosition?: string;
 }
 
 export interface CustomerReview {

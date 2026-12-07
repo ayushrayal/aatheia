@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { NAV_LINKS } from '../data/navigation';
 
 interface MobileMenuProps {
@@ -7,26 +9,44 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ isOpen, onClose, onOpenQuiz }: MobileMenuProps) {
+  // Lock page scroll and allow Escape to close while the menu is open.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen, onClose]);
+
   return (
     <div
       id="mobile-menu"
       className={`menu${isOpen ? ' on' : ''}`}
       aria-hidden={!isOpen}
     >
-      {NAV_LINKS.map((link) => (
-        <a key={link.href} href={link.href} onClick={onClose}>
-          {link.label}
-        </a>
-      ))}
+      <nav aria-label="Mobile navigation" className="menu-links">
+        {NAV_LINKS.map((link) => (
+          <a key={link.href} href={link.href} onClick={onClose} tabIndex={isOpen ? 0 : -1}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
       <button
         type="button"
-        className="menu-cta"
+        className="btn menu-cta"
+        tabIndex={isOpen ? 0 : -1}
         onClick={() => {
           onClose();
           onOpenQuiz();
         }}
       >
-        Start your style quiz
+        Start your style quiz <ArrowRight size={16} aria-hidden="true" />
       </button>
     </div>
   );

@@ -67,7 +67,7 @@ export function useRevealOnScroll(): void {
       });
 
       // Gentle image and card entrances
-      const groups = ['.editorial-grid > *', '.review-card'];
+      const groups = ['.review-card'];
       for (const selector of groups) {
         const items = gsap.utils.toArray<HTMLElement>(selector);
         if (!items.length) continue;
