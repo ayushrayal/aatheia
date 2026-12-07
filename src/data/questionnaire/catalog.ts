@@ -23,7 +23,7 @@ const questions: QuizQuestion[] = [
     optionLabels: { 'Men’s': 'Masculine styling', 'Women’s': 'Feminine styling' },
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote:
       'Everyone. Selects the men’s or women’s question, garment, length and accessory sets.',
   },
@@ -36,7 +36,7 @@ const questions: QuizQuestion[] = [
     options: [],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Everyone. Required whole number of years.',
   },
   {
@@ -48,7 +48,7 @@ const questions: QuizQuestion[] = [
     options: ['Small refresh', 'Noticeable change, still me', 'Open to a big change', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Everyone.',
   },
   {
@@ -66,7 +66,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote:
       'Everyone. Work → O01. Evenings → E01 (and E02 later). Gym → X01, X02 later.',
   },
@@ -86,7 +86,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Only when C04 includes “Work or formal occasions”.',
   },
   {
@@ -103,7 +103,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Only when C04 includes “Evenings, outings or parties”.',
   },
   {
@@ -115,7 +115,7 @@ const questions: QuizQuestion[] = [
     options: ['Hot and humid', 'Hot and dry', 'Mild', 'Cold', 'Mixed seasons', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Everyone.',
   },
 
@@ -140,7 +140,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Everyone. Women’s path shows “Chest/bust” instead of “Chest”.',
   },
   {
@@ -160,7 +160,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Everyone.',
   },
   {
@@ -188,7 +188,7 @@ const questions: QuizQuestion[] = [
     },
     exclusion: true,
     audience: 'men',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Men’s path only. Exclusions only.',
   },
   {
@@ -219,7 +219,7 @@ const questions: QuizQuestion[] = [
     },
     exclusion: true,
     audience: 'women',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Women’s path only. Exclusions only.',
   },
   {
@@ -240,7 +240,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: true,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Everyone. Exclusions only.',
   },
   {
@@ -259,7 +259,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: true,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Everyone. Exclusions only.',
   },
   {
@@ -281,7 +281,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: true,
     audience: 'men',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Men’s path only. Shown on one screen together with G02M.',
   },
   {
@@ -304,7 +304,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: true,
     audience: 'women',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Women’s path only. Shown on one screen together with G02W.',
   },
   {
@@ -316,7 +316,7 @@ const questions: QuizQuestion[] = [
     options: ['Jeans', 'Chinos', 'Tailored trousers', 'Relaxed trousers', 'Shorts'],
     exclusion: true,
     audience: 'men',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Men’s path only. Never a screen of its own: rendered inside G01M.',
   },
   {
@@ -328,7 +328,7 @@ const questions: QuizQuestion[] = [
     options: ['Jeans', 'Trousers', 'Shorts', 'Skirts', 'Dresses', 'Jumpsuits'],
     exclusion: true,
     audience: 'women',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Women’s path only. Never a screen of its own: rendered inside G01W.',
   },
   {
@@ -340,7 +340,7 @@ const questions: QuizQuestion[] = [
     options: ['Trainers', 'Loafers', 'Lace-up formal shoes', 'Boots', 'Sandals'],
     exclusion: true,
     audience: 'men',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Men’s path only. Exclusions only.',
   },
   {
@@ -361,7 +361,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: true,
     audience: 'women',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Women’s path only. Exclusions only.',
   },
 
@@ -383,7 +383,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote:
       'Everyone. “No hair” skips H04M/H04W, HCOL, H06, H07, H02 and H03.',
   },
@@ -402,7 +402,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'men',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Men’s path, unless H01 = No hair.',
   },
   {
@@ -422,7 +422,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'women',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Women’s path, unless H01 = No hair.',
   },
   {
@@ -439,7 +439,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Both paths, unless H01 = No hair.',
   },
   {
@@ -451,7 +451,7 @@ const questions: QuizQuestion[] = [
     options: ['Almost none', 'A few minutes', 'Happy to spend more time', 'Depends on the day'],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Unless H01 = No hair.',
   },
   {
@@ -469,7 +469,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Unless H01 = No hair.',
   },
   {
@@ -488,7 +488,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'men',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Men’s path only. “No facial-hair advice” skips F02 and F03.',
   },
 
@@ -513,7 +513,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'men',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote:
       'Men’s path only. Any accessory → A02, A03. Glasses/Sunglasses → A04A, A04.',
   },
@@ -537,7 +537,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'women',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote:
       'Women’s path only. Any accessory → A02, A03. Glasses/Sunglasses → A04A, A04.',
   },
@@ -560,7 +560,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'pre',
+    phase: 'before-payment',
     branchNote: 'Both paths. “I prefer no fragrance” skips FR03 and FR04.',
   },
 
@@ -574,7 +574,7 @@ const questions: QuizQuestion[] = [
     options: [],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Everyone. cm or in (or feet + inches).',
   },
   {
@@ -587,7 +587,7 @@ const questions: QuizQuestion[] = [
     options: [],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Everyone. kg or lb.',
   },
   {
@@ -616,7 +616,7 @@ const questions: QuizQuestion[] = [
     },
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Everyone.',
   },
   {
@@ -628,7 +628,7 @@ const questions: QuizQuestion[] = [
     options: ['Mostly indoors', 'Air-conditioned indoors', 'Mostly outdoors', 'A mix'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Everyone.',
   },
   {
@@ -640,7 +640,7 @@ const questions: QuizQuestion[] = [
     options: ['Keep it subtle', 'One bold colour or detail', 'Bold overall', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Only when C04 includes “Evenings, outings or parties”.',
   },
   {
@@ -660,7 +660,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Only when C04 includes “Gym or exercise”.',
   },
   {
@@ -672,7 +672,7 @@ const questions: QuizQuestion[] = [
     options: ['Indoors', 'Outdoors', 'Both'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Only when C04 includes “Gym or exercise”.',
   },
   {
@@ -684,7 +684,7 @@ const questions: QuizQuestion[] = [
     options: ['Straight', 'Wavy', 'Curly', 'Coily', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Unless H01 = No hair.',
   },
   {
@@ -696,7 +696,7 @@ const questions: QuizQuestion[] = [
     options: ['Thick and full', 'Somewhere in between', 'Thin or sparse', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Unless H01 = No hair.',
   },
   {
@@ -708,7 +708,7 @@ const questions: QuizQuestion[] = [
     options: ['Fairly evenly', 'Patchy in places', 'Not sure'],
     exclusion: false,
     audience: 'men',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Men’s path only, unless F01M = No facial-hair advice.',
   },
   {
@@ -727,7 +727,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: false,
     audience: 'men',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Men’s path only, unless F01M = No facial-hair advice.',
   },
   {
@@ -739,7 +739,7 @@ const questions: QuizQuestion[] = [
     options: ['Leave them alone', 'Tidy a few stray hairs', 'Open to a subtle change', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Both paths.',
   },
   {
@@ -751,7 +751,7 @@ const questions: QuizQuestion[] = [
     options: ['Comfortable', 'Oily or shiny', 'Dry or tight', 'Mixed', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Everyone. Mixed → K02.',
   },
   {
@@ -763,7 +763,7 @@ const questions: QuizQuestion[] = [
     options: ['Oily', 'Dry', 'Comfortable', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Only when K01 = Mixed. Regions: Nose, Forehead, Cheeks, Chin.',
   },
   {
@@ -775,7 +775,7 @@ const questions: QuizQuestion[] = [
     options: ['Subtle', 'Noticeable but simple', 'Bold', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Only when an accessory (not None/Not sure) was selected in A01M/A01W.',
   },
   {
@@ -795,7 +795,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: true,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote:
       'Only when an accessory was selected. Strap options appear only for watches/bracelets.',
   },
@@ -808,7 +808,7 @@ const questions: QuizQuestion[] = [
     options: ['Daily', 'Sometimes', 'No'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Only when Glasses or Sunglasses was selected in A01M/A01W.',
   },
   {
@@ -820,7 +820,7 @@ const questions: QuizQuestion[] = [
     options: ['Everyday frame styles', 'Sunglasses styles', 'Both', 'Neither', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'After A04A, on the eyewear branch.',
   },
   {
@@ -832,7 +832,7 @@ const questions: QuizQuestion[] = [
     options: ['Only up close', 'Noticeable nearby', 'More noticeable for evenings', 'Not sure'],
     exclusion: false,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Unless FR02 = I prefer no fragrance.',
   },
   {
@@ -852,7 +852,7 @@ const questions: QuizQuestion[] = [
     ],
     exclusion: true,
     audience: 'both',
-    phase: 'post',
+    phase: 'after-payment',
     branchNote: 'Optional. Unless FR02 = I prefer no fragrance.',
   },
 ];

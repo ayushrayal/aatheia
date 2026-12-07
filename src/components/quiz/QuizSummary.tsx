@@ -1,21 +1,29 @@
 import { forwardRef } from 'react';
+import type { ReactNode } from 'react';
 import { Pencil } from 'lucide-react';
-import { QUIZ_CATALOG, formatAnswer, getRoute, getStageLabel, idsOnScreen } from '../../data/quiz';
-import type { QuizPath, QuizState } from '../../types/quiz';
+import { QUIZ_CATALOG, formatAnswer, getPhaseRoute, getRoute, getStageLabel, idsOnScreen } from '../../data/quiz';
+import type { QuestionPhase, QuizState } from '../../types/quiz';
 
 interface QuizSummaryProps {
   quizState: QuizState;
-  path: QuizPath | null;
+  /** Limit to one phase (the before-payment recap); omit for every answer. */
+  phase?: QuestionPhase;
+  eyebrow: string;
+  title: string;
+  helper: string;
   hasMissing: boolean;
   onEdit: (questionId: string) => void;
+  /** Extra content shown above the answers (delivery details, photos…). */
+  children?: ReactNode;
 }
 
-/** "Quiz complete" screen: a first look plus every answer, grouped by section. */
+/** Every answer so far, grouped by section, each with an Edit button. */
 export const QuizSummary = forwardRef<HTMLHeadingElement, QuizSummaryProps>(function QuizSummary(
-  { quizState, path, hasMissing, onEdit },
+  { quizState, phase, eyebrow, title, helper, hasMissing, onEdit, children },
   headingRef
 ) {
-  const ids = getRoute(quizState.answers).flatMap((id) => idsOnScreen(id));
+  const screens = phase ? getPhaseRoute(quizState.answers, phase) : getRoute(quizState.answers);
+  const ids = screens.flatMap((id) => idsOnScreen(id));
   const groups = ids.reduce<Array<{ section: string; ids: string[] }>>((acc, id) => {
     const section = getStageLabel(id);
     const last = acc[acc.length - 1];
@@ -24,38 +32,17 @@ export const QuizSummary = forwardRef<HTMLHeadingElement, QuizSummaryProps>(func
     return acc;
   }, []);
 
-  const pathLabel = path === 'women' ? 'Feminine styling' : 'Masculine styling';
-  const changeLabel = formatAnswer('C01', quizState);
-  const occasions = Array.isArray(quizState.answers.C04) ? quizState.answers.C04 : [];
-
   return (
     <div className="qz-screen qz-screen--fwd qz-summary">
       <div className="qz-head">
-        <p className="qz-eyebrow">Quiz complete</p>
+        <p className="qz-eyebrow">{eyebrow}</p>
         <h2 className="qz-title" ref={headingRef} tabIndex={-1}>
-          Your style journey starts here.
+          {title}
         </h2>
-        <p className="qz-helper">Here’s what you told us. Tap Edit to change any answer.</p>
+        <p className="qz-helper">{helper}</p>
       </div>
 
-      <div className="qz-firstlook">
-        <span className="qz-firstlook__eyebrow">A first look</span>
-        <p className="qz-firstlook__title">
-          {pathLabel}
-          {changeLabel !== '–' ? ` · ${changeLabel}` : ''}
-        </p>
-        {occasions.length > 0 && (
-          <ul className="qz-firstlook__chips">
-            {occasions.map((o) => (
-              <li key={o}>{o}</li>
-            ))}
-          </ul>
-        )}
-        <p className="qz-firstlook__note">
-          Your answers set the direction. Your photos help personalise the recommendations. This
-          is an early preference summary, not a final feature assessment.
-        </p>
-      </div>
+      {children}
 
       {hasMissing && (
         <p className="qz-notice" role="status">

@@ -85,8 +85,9 @@ export function App() {
   const handleOpenQuiz = useCallback(() => {
     setIsMobileMenuOpen(false);
     setQuizState((prev) => {
+      // A finished phase reopens at its next step rather than on a question.
       if (isQuizComplete(prev) && prev.screen === 'q') {
-        return { ...prev, screen: 'done', returnToSummary: false };
+        return { ...prev, screen: prev.checkout === 'none' ? 'contact' : 'final', returnTo: null };
       }
       return prev;
     });

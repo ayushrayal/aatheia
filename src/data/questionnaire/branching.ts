@@ -1,4 +1,5 @@
 import type {
+  QuestionPhase,
   MeasurementAnswer,
   QuizAnswers,
   QuizAnswerValue,
@@ -92,6 +93,16 @@ export function getRoute(a: QuizAnswers): string[] {
   return [...pre, ...post].filter((id) => !COMPANION_IDS.has(id) && isApplicable(id, a));
 }
 
+/** Screens of one phase (before or after payment), in order. */
+export function getPhaseRoute(a: QuizAnswers, phase: QuestionPhase): string[] {
+  return getRoute(a).filter((id) => QUIZ_CATALOG[id]?.phase === phase);
+}
+
+/** Phase of a question; the path question counts as before payment. */
+export function phaseOf(id: string): QuestionPhase {
+  return QUIZ_CATALOG[id]?.phase ?? 'before-payment';
+}
+
 /** Ids answered on a screen (a screen can carry a companion question). */
 export function idsOnScreen(screenId: string): string[] {
   const companion = SCREEN_COMPANIONS[screenId];
@@ -100,7 +111,7 @@ export function idsOnScreen(screenId: string): string[] {
 
 /** Section label shown above each question (reference site’s stage()). */
 export function getStageLabel(id: string): string {
-  if (QUIZ_CATALOG[id]?.phase === 'post') return 'Your remaining details';
+  if (QUIZ_CATALOG[id]?.phase === 'after-payment') return 'Your remaining details';
   if (id === 'AGE01') return 'Your direction';
   if (/^H|^F0/.test(id)) return 'Your hair';
   if (/^A|^FR|^R|^K/.test(id)) return 'Finishing touches';
@@ -227,14 +238,30 @@ export function canContinue(
   return isAnswered(screenId, state);
 }
 
-export function firstUnanswered(state: QuizState): string | undefined {
-  return getRoute(state.answers).find(
-    (id) => !idsOnScreen(id).every((x) => isAnswered(x, state))
-  );
+/**
+ * First unanswered screen. With a phase, only that phase is checked.
+ * Without one, after-payment questions count only once checkout is done.
+ */
+export function firstUnanswered(
+  state: Pick<QuizState, 'answers' | 'confirmedExclusions'> & Partial<Pick<QuizState, 'checkout'>>,
+  phase?: QuestionPhase
+): string | undefined {
+  const unlocked = state.checkout !== undefined && state.checkout !== 'none';
+  const route = phase
+    ? getPhaseRoute(state.answers, phase)
+    : unlocked
+      ? getRoute(state.answers)
+      : getPhaseRoute(state.answers, 'before-payment');
+  return route.find((id) => !idsOnScreen(id).every((x) => isAnswered(x, state)));
 }
 
+/**
+ * Progress for the header's resume button: before payment it counts the
+ * before-payment questions; after checkout, the whole questionnaire.
+ */
 export function countAnswered(state: QuizState): { answered: number; total: number } {
-  const route = getRoute(state.answers);
+  const route =
+    state.checkout === 'none' ? getPhaseRoute(state.answers, 'before-payment') : getRoute(state.answers);
   const answered = route.filter((id) => idsOnScreen(id).every((x) => isAnswered(x, state))).length;
   return { answered, total: getPath(state.answers) ? route.length : 0 };
 }

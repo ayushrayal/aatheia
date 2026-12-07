@@ -43,10 +43,10 @@ Rules: transform and opacity only; nothing pinned or scroll-jacked; every GSAP c
 | PDF sample | Next/previous, 29 thumbnails, swipe, full-screen view with keys and Escape |
 | FAQ | One answer open at a time, topic filters, 56px+ touch targets |
 | Policies | Footer and section links open the right policy; tabs switch between all seven |
-| Quiz – routing | Men's 22–42 screens, women's 21–39; all 25 branch scenarios produce the exact expected screen sequence and counter |
+| Quiz – routing | Two phases per the live questionnaire PDF. Masculine 16–22 before payment / 6–20 after; Feminine 15–21 / 6–18. Before-payment questions → name & email (+ review/edit) → offer → 7 guided photos → after-payment questions → final review → submit, tested end to end on both paths |
 | Quiz – behaviour | Back/Continue, validation messages, answer persistence, resume after reload, edit from summary (asks newly applicable questions), path switch clears the other path's answers, Enter submits number fields |
 | Quiz – layout | Every screen checked at phone, tablet and desktop sizes, including keyboard-open on phones |
-| Photo + payment steps | Reached from the summary; Back works; payment button is honestly disabled |
+| Contact, photos, final review | Name/email validation; recap edit returns to recap; JPEG/PNG/WebP only, preview, confirm, replace; additional delivery email with validation, confirm/cancel; edits from the final review return to it |
 | Reduced motion | Content fully visible, no smooth scroll, marquee becomes a normal scroller |
 
 ## 4. Production-readiness checklist
@@ -80,8 +80,8 @@ Nothing below exists yet. `src/services/aatheiaApi.ts` defines the client-side c
 
 | Capability | Needed |
 |---|---|
-| Questionnaire submission | API endpoint + database to store answers against an order |
-| Photo submission | Signed-URL upload to private storage, file checks, retention/deletion job, published photo policy |
+| Questionnaire submission | "Submit for review" currently shows a preview confirmation stating nothing was sent. Needs the API endpoint + database to store answers, contact and delivery emails against an order |
+| Photo submission | The quiz now collects the seven guided photos in the browser (type/size checks, preview, confirm, replace). Still needed: signed-URL upload to private storage, retention/deletion job, published photo policy |
 | Payment | Payment gateway able to charge USD (e.g. Razorpay with international payments, or Stripe), keys **on the server**, order creation, webhook-verified confirmation |
 | Order management | Order records, statuses, the 48-hour delivery clock (from payment + complete submission) |
 | Guide production + delivery | Internal workflow to produce the PDF; time-limited download link or email delivery |

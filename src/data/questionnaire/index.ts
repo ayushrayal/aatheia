@@ -10,3 +10,4 @@ export {
 export * from './branching';
 export * from './images';
 export * from './state';
+export * from './photos';

@@ -4,6 +4,8 @@ interface QuizFooterProps {
   showBack: boolean;
   backLabel?: string;
   primaryLabel: string;
+  /** Hide the primary button (the screen carries its own actions). */
+  hidePrimary?: boolean;
   error?: string | null;
   onBack: () => void;
   onPrimary: () => void;
@@ -14,6 +16,7 @@ export function QuizFooter({
   showBack,
   backLabel = 'Back',
   primaryLabel,
+  hidePrimary = false,
   error,
   onBack,
   onPrimary,
@@ -32,10 +35,12 @@ export function QuizFooter({
         ) : (
           <span className="qz-back qz-back--placeholder" aria-hidden="true" />
         )}
-        <button type="button" className="btn qz-continue" onClick={onPrimary}>
-          <span>{primaryLabel}</span>
-          <ArrowRight size={16} aria-hidden="true" />
-        </button>
+        {!hidePrimary && (
+          <button type="button" className="btn qz-continue" onClick={onPrimary}>
+            <span>{primaryLabel}</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        )}
       </div>
     </div>
   );

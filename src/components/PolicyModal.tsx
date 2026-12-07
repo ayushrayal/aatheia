@@ -87,7 +87,14 @@ export function PolicyModal({ activePolicy, onClose, onSelect }: PolicyModalProp
           </div>
         )}
 
-        <div className="policy-body" key={activePolicy}>
+        {/* Focusable so the text can be scrolled with the keyboard */}
+        <div
+          className="policy-body"
+          key={activePolicy}
+          tabIndex={0}
+          role="region"
+          aria-labelledby="policy-modal-title"
+        >
           {lines.map((line, idx) =>
             HEADING_PATTERN.test(line) ? (
               <h4 key={idx}>{line}</h4>

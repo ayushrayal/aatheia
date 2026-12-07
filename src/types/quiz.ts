@@ -12,8 +12,13 @@ export type QuizPath = 'men' | 'women';
 /** Which path(s) a question belongs to. */
 export type QuestionAudience = 'both' | QuizPath;
 
-/** `pre` = asked before checkout on the reference site, `post` = "Your remaining details". */
-export type QuestionPhase = 'pre' | 'post';
+/**
+ * When a question is asked, per the live questionnaire reference
+ * (Aatheia – Live Questionnaire, 7 December 2026):
+ * `before-payment` — answered before the offer and checkout;
+ * `after-payment` — "remaining details", after the seven guided photos.
+ */
+export type QuestionPhase = 'before-payment' | 'after-payment';
 
 export type QuestionKind =
   | 'single'
@@ -64,16 +69,42 @@ export type RegionMapAnswer = Partial<Record<RegionKey, string>>;
 export type QuizAnswerValue = string[] | number | MeasurementAnswer | RegionMapAnswer;
 export type QuizAnswers = Record<string, QuizAnswerValue>;
 
-export type QuizScreen = 'q' | 'done' | 'photo' | 'pay';
+/**
+ * Screens, in journey order:
+ * q (before-payment questions) → contact → [recap] → offer → photos →
+ * q (after-payment questions) → final → submitted
+ */
+export type QuizScreen = 'q' | 'contact' | 'recap' | 'offer' | 'photos' | 'final' | 'submitted';
+
+/** Where an "Edit" from a review screen returns to. */
+export type QuizReturnTo = 'recap' | 'final' | null;
+
+export interface QuizContact {
+  firstName: string;
+  email: string;
+  /** Optional second delivery address, added on the final review. */
+  extraEmail: string;
+}
+
+/**
+ * Checkout status. `none` until payment is confirmed. `preview` is set only by
+ * the clearly labelled "preview the next steps" control while no payment
+ * gateway is connected: it never means a payment was taken. A connected
+ * checkout will set `paid` after server-side confirmation.
+ */
+export type QuizCheckout = 'none' | 'preview' | 'paid';
 
 export interface QuizState {
-  /** Bump when the saved shape changes; older saved states are discarded. */
-  version: 2;
+  /** Bump when the saved shape changes. Version 2 progress is migrated. */
+  version: 3;
   answers: QuizAnswers;
   /** Exclusion questions the customer has continued past (even with nothing selected). */
   confirmedExclusions: string[];
   currentId: string;
   screen: QuizScreen;
-  /** True while editing a single answer from the summary screen. */
-  returnToSummary: boolean;
+  returnTo: QuizReturnTo;
+  contact: QuizContact;
+  checkout: QuizCheckout;
+  /** Current guided photo step, 0–6. */
+  photoIndex: number;
 }
