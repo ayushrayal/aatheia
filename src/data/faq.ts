@@ -1,4 +1,5 @@
 import type { FaqItem, FaqTopic } from '../types';
+import { PRICE } from './pricing';
 
 export const FAQ_TOPICS: FaqTopic[] = ['General', 'The analysis', 'Your guide', 'Privacy', 'Support'];
 
@@ -60,7 +61,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     topic: 'General',
     question: 'Is this a one-time purchase or a subscription?',
-    answer: 'It is a one-time payment of ₹1,499. There is no subscription.',
+    answer: `It is a one-time payment of ${PRICE.labelWithCode}. There is no subscription.`,
   },
   {
     topic: 'The analysis',

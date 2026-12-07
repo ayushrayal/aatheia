@@ -36,7 +36,7 @@ export function useRevealOnScroll(): void {
           clearProps: 'transform,opacity',
         });
       }
-      const heroImages = gsap.utils.toArray<HTMLElement>('.hero .cl img');
+      const heroImages = gsap.utils.toArray<HTMLElement>('.hero .cl__main, .hero .cl .s');
       if (heroImages.length) {
         gsap.from(heroImages, {
           opacity: 0,

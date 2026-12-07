@@ -1,14 +1,21 @@
 /**
- * Display price for the pricing section: an approximate USD conversion of the
- * ₹1,499 price, as requested. This is display only. Checkout, the payment
- * request and order records stay in INR (see types PaymentOrder: currency 'INR',
- * amountPaise 149900) until a USD payment flow is actually configured.
+ * The one price shown everywhere on the site. Every customer-facing price
+ * (hero, info strip, pricing, FAQ, quiz checkout) reads from here.
+ *
+ * Display only: no payment gateway is connected yet. When one is set up it
+ * must charge this same amount in USD, so the displayed and charged prices
+ * never differ.
  */
-export const DISPLAY_PRICE = {
+export const PRICE = {
   symbol: '$',
   amount: '16.16',
   currency: 'USD',
-  checkoutNote: 'Approximate conversion. Checkout is charged as ₹1,499 (INR).',
+  /** "$16.16" */
+  label: '$16.16',
+  /** "$16.16 USD" */
+  labelWithCode: '$16.16 USD',
+  /** For screen readers: "16.16 US dollars" */
+  spoken: '16.16 US dollars',
 } as const;
 
 export const PRICING_INLUSIONS = [

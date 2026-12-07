@@ -308,10 +308,16 @@
   position: relative;
 }
 
-.cl .m {
-  aspect-ratio: 4 / 5;
+.cl__main {
+  position: relative;
   width: 88%;
   margin-left: 12%;
+}
+
+.cl .m {
+  display: block;
+  aspect-ratio: 4 / 5;
+  width: 100%;
   object-fit: cover;
   object-position: 50% 12%;
   border-radius: 4px;
@@ -330,6 +336,10 @@
 
 .tg {
   position: absolute;
+  /* left/top mark the dot's centre (set from the photo in Hero.tsx) */
+  transform: translate(-4.5px, -50%);
+  white-space: nowrap;
+  pointer-events: none;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -362,6 +372,11 @@
   .cl {
     order: -1;
     margin-bottom: 40px;
+  }
+
+  .cl__main {
+    width: 100%;
+    margin: 0;
   }
 
   .cl .m {
@@ -906,6 +921,80 @@
 
   .feature-card span {
     font-size: 0.8125rem;
+  }
+}
+
+/* Phones: Cut / Colour / Fit as a one-card-per-slide carousel */
+@media (max-width: 700px) {
+  .feature-carousel .feature-cards {
+    display: flex;
+    gap: 0;
+    padding: 18px 0 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .feature-carousel .feature-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .feature-carousel .feature-card {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 92px;
+    padding: 18px 20px;
+    border-radius: var(--r-md);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    background: rgba(111, 136, 166, 0.12);
+  }
+
+  .feature-carousel .feature-card b {
+    font-size: var(--text-md);
+  }
+
+  .feature-carousel .feature-card span {
+    font-size: var(--text-sm);
+  }
+
+  .feature-dots {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 10px;
+  }
+
+  .feature-dots button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .feature-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--r-pill);
+    background: rgba(243, 238, 227, 0.3);
+    transition: width 0.3s var(--ease), background 0.3s ease;
+  }
+
+  .feature-dots .is-on span {
+    width: 18px;
+    background: var(--cream);
+  }
+
+  .feature-carousel + * {
+    margin-top: 0;
   }
 }
 

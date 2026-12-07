@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { FOOTER_POLICY_LINKS, POLICY_DOCUMENTS } from '../data/policies';
 import type { PolicyKey } from '../types';
@@ -26,6 +26,17 @@ export function PolicyModal({ activePolicy, onClose, onSelect }: PolicyModalProp
       document.documentElement.style.overflow = '';
     };
   }, [activePolicy, onClose]);
+
+  // Keep the active tab in view (scrolls the tab row only, never the page).
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!row || !tab) return;
+    const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
+  }, [activePolicy]);
 
   if (!activePolicy) return null;
 
@@ -60,7 +71,7 @@ export function PolicyModal({ activePolicy, onClose, onSelect }: PolicyModalProp
         </div>
 
         {onSelect && (
-          <div className="policy-tabs" role="tablist" aria-label="Policies">
+          <div className="policy-tabs" role="tablist" aria-label="Policies" ref={tabsRef}>
             {FOOTER_POLICY_LINKS.map((link) => (
               <button
                 key={link.key}

@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { ChevronsLeftRight } from 'lucide-react';
+import { prefersReducedMotion } from '../lib/motion';
 
 interface ComparisonSliderProps {
   id: string;
@@ -130,6 +131,12 @@ function HimHerToggle({ mode, onChange, className }: ToggleProps) {
   );
 }
 
+const PHONE_QUERY = '(max-width: 700px)';
+/** Time each card stays in view on phones before the row moves on. */
+const FEATURE_INTERVAL = 3200;
+/** After a swipe or dot tap, autoplay waits this long. */
+const FEATURE_HOLD = 6000;
+
 const FEATURES = [
   { name: 'Cut', text: 'Shaped to your face and hair texture.' },
   { name: 'Colour', text: 'Tones chosen around your colouring.' },
@@ -170,15 +177,134 @@ export function ApproachSection() {
       </div>
 
       <div className="w n">
-        <ul className="feature-cards">
-          {FEATURES.map((f) => (
-            <li key={f.name} className="feature-card">
-              <b>{f.name}</b>
-              <span>{f.text}</span>
-            </li>
-          ))}
-        </ul>
+        <FeatureCards />
       </div>
     </section>
+  );
+}
+
+/**
+ * Cut / Colour / Fit. Desktop and tablet: the existing three-card row.
+ * Phones: a one-card-per-slide carousel that moves on by itself, loops
+ * seamlessly (a copy of the first card sits at the end and the row resets to
+ * the real first card without a visible jump), and can be swiped. Dots show
+ * and pick the card. No autoplay for reduced motion.
+ */
+function FeatureCards() {
+  const [phone, setPhone] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches
+  );
+  const [active, setActive] = useState(0);
+  const trackRef = useRef<HTMLUListElement>(null);
+  const holdUntil = useRef(0);
+  const visible = useRef(false);
+  const n = FEATURES.length;
+
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY);
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+
+  const slideWidth = useCallback(() => trackRef.current?.clientWidth ?? 1, []);
+
+  const scrollToSlide = useCallback(
+    (i: number, smooth = true) => {
+      const track = trackRef.current;
+      if (!track) return;
+      track.scrollTo({ left: i * slideWidth(), behavior: smooth && !prefersReducedMotion() ? 'smooth' : 'auto' });
+    },
+    [slideWidth]
+  );
+
+  // Active dot + seamless wrap from the end copy back to the first card.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!phone || !track) return;
+    let frame = 0;
+    let settle = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const i = Math.round(track.scrollLeft / slideWidth());
+        setActive(i % n);
+      });
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        if (Math.round(track.scrollLeft / slideWidth()) >= n) track.scrollTo({ left: 0, behavior: 'auto' });
+      }, 120);
+    };
+    track.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
+      track.removeEventListener('scroll', onScroll);
+    };
+  }, [phone, n, slideWidth]);
+
+  // Autoplay while on screen; touch holds it for a while.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!phone || !track || prefersReducedMotion()) return;
+    const hold = () => (holdUntil.current = Date.now() + FEATURE_HOLD);
+    track.addEventListener('touchstart', hold, { passive: true });
+    track.addEventListener('pointerdown', hold, { passive: true });
+    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting), { threshold: 0.6 });
+    io.observe(track);
+    const id = window.setInterval(() => {
+      if (!visible.current || document.hidden || Date.now() < holdUntil.current) return;
+      const i = Math.round(track.scrollLeft / slideWidth());
+      scrollToSlide(i + 1);
+    }, FEATURE_INTERVAL);
+    return () => {
+      window.clearInterval(id);
+      io.disconnect();
+      track.removeEventListener('touchstart', hold);
+      track.removeEventListener('pointerdown', hold);
+    };
+  }, [phone, scrollToSlide, slideWidth]);
+
+  const cards = phone && !prefersReducedMotion() ? [...FEATURES, FEATURES[0]] : FEATURES;
+
+  return (
+    <div className={phone ? 'feature-carousel' : undefined}>
+      <ul
+        ref={trackRef}
+        className="feature-cards"
+        aria-roledescription={phone ? 'carousel' : undefined}
+        aria-label={phone ? 'What changes' : undefined}
+      >
+        {cards.map((f, i) => (
+          <li
+            key={`${f.name}-${i}`}
+            className="feature-card"
+            aria-hidden={i >= n ? true : undefined}
+          >
+            <b>{f.name}</b>
+            <span>{f.text}</span>
+          </li>
+        ))}
+      </ul>
+      {phone && (
+        <div className="feature-dots">
+          {FEATURES.map((f, i) => (
+            <button
+              key={f.name}
+              type="button"
+              aria-label={`Show ${f.name}`}
+              aria-current={i === active ? 'true' : undefined}
+              className={i === active ? 'is-on' : undefined}
+              onClick={() => {
+                holdUntil.current = Date.now() + FEATURE_HOLD;
+                scrollToSlide(i);
+              }}
+            >
+              <span />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }

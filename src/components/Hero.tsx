@@ -1,7 +1,19 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { HERO_META_POINTS } from '../data/navigation';
 import { gsap, prefersReducedMotion } from '../lib/motion';
+
+/**
+ * Hotspots are pinned to points on the photo itself (fractions of the source
+ * image, 1400 × 788), not to the frame, so they stay on the right feature
+ * however the photo is cropped on each screen size.
+ */
+const HERO_IMAGE = { width: 1400, height: 788, posX: 0.5, posY: 0.12 };
+const HOTSPOTS = [
+  { label: 'Hair', x: 0.47, y: 0.07 },
+  { label: 'Eyewear', x: 0.492, y: 0.171 },
+  { label: 'Colour', x: 0.54, y: 0.56 },
+];
 
 interface HeroProps {
   onOpenQuiz: () => void;
@@ -30,6 +42,33 @@ export function Hero({ onOpenQuiz }: HeroProps) {
     return () => {
       tween.kill();
     };
+  }, []);
+
+  // Map each hotspot from image space to the rendered (object-fit: cover) box.
+  const frameRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const place = () => {
+      const img = frame.querySelector<HTMLImageElement>('img');
+      if (!img) return;
+      const w = img.clientWidth;
+      const h = img.clientHeight;
+      if (!w || !h) return;
+      const { width: nw, height: nh, posX, posY } = HERO_IMAGE;
+      const scale = Math.max(w / nw, h / nh);
+      const offX = (w - nw * scale) * posX;
+      const offY = (h - nh * scale) * posY;
+      frame.querySelectorAll<HTMLElement>('.tg').forEach((tag, i) => {
+        const spot = HOTSPOTS[i];
+        tag.style.left = `${offX + spot.x * nw * scale}px`;
+        tag.style.top = `${offY + spot.y * nh * scale}px`;
+      });
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(frame);
+    return () => ro.disconnect();
   }, []);
 
   return (
@@ -73,27 +112,25 @@ export function Hero({ onOpenQuiz }: HeroProps) {
         </div>
 
         <div className="cl">
-          <img
-            alt="Man in a blue knit vest and white shirt"
-            className="m"
-            src="/assets/difference/him-style-direction.webp"
-            fetchPriority="high"
-          />
+          <div className="cl__main" ref={frameRef}>
+            <img
+              alt="Man in a blue knit vest and white shirt"
+              className="m"
+              src="/assets/difference/him-style-direction.webp"
+              fetchPriority="high"
+            />
+            {HOTSPOTS.map((spot) => (
+              <span key={spot.label} className="tg">
+                {spot.label}
+              </span>
+            ))}
+          </div>
           <img
             alt="Woman with a textured cut and leather jacket"
             className="s"
             src="/assets/difference/her-style-direction.webp"
             decoding="async"
           />
-          <span className="tg" style={{ left: '50%', top: '5%' }}>
-            Hair
-          </span>
-          <span className="tg" style={{ left: '30%', top: '17%' }}>
-            Eyewear
-          </span>
-          <span className="tg" style={{ left: '52%', top: '62%' }}>
-            Colour
-          </span>
         </div>
       </div>
     </section>

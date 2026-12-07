@@ -1179,11 +1179,6 @@ html.lenis body {
   color: var(--cream);
 }
 
-.pr__fx {
-  margin: 0;
-  font-size: var(--text-xs);
-  color: #8fa1b7;
-}
 
 .pr__list {
   display: grid;
@@ -1765,12 +1760,43 @@ html.lenis body {
   font-size: var(--text-lg);
 }
 
+.policy-dialog {
+  max-height: min(86dvh, 900px);
+}
+
+/* Header, tabs and footer keep their size; only the text area scrolls. */
+.policy-head,
+.policy-tabs,
+.policy-foot {
+  flex: none;
+}
+
+.policy-head {
+  gap: 16px;
+}
+
+.policy-head h3 {
+  min-width: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.policy-head .btn-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
 .policy-tabs {
   display: flex;
   gap: 6px;
-  padding: 12px 28px;
+  padding: 10px 28px;
   border-bottom: 1px solid var(--line);
+  background: var(--paper);
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 20px;
   scrollbar-width: none;
 }
 
@@ -1780,25 +1806,41 @@ html.lenis body {
 
 .policy-tabs button {
   flex: 0 0 auto;
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 40px;
+  padding: 0 14px;
   border: 1px solid transparent;
   border-radius: var(--r-pill);
   background: none;
   font-size: var(--text-xs);
   letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
   color: var(--mute);
   cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .policy-tabs button:hover {
   color: var(--navy);
 }
 
+.policy-tabs button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
 .policy-tabs button.is-on {
-  border-color: var(--line);
-  background: var(--cream);
-  color: var(--navy);
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.policy-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .policy-body {
@@ -1834,13 +1876,31 @@ html.lenis body {
     align-items: end;
   }
 
+  /* Bottom sheet: a steady height so switching tabs never makes it jump */
   .policy-dialog {
-    max-height: 92vh;
+    height: 92vh;
+    height: 92dvh;
+    max-height: none;
     border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+
+  .policy-head {
+    min-height: 68px;
+    padding: 14px 12px 12px 20px;
+  }
+
+  .policy-head h3 {
+    font-size: var(--text-lg);
   }
 
   .policy-tabs {
     padding: 10px 20px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent);
+  }
+
+  .policy-foot {
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
   }
 
   .policy-body {

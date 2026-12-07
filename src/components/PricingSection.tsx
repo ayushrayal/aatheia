@@ -1,5 +1,5 @@
 import { ArrowRight, Check } from 'lucide-react';
-import { DISPLAY_PRICE, PRICING_INLUSIONS } from '../data/pricing';
+import { PRICE, PRICING_INLUSIONS } from '../data/pricing';
 import type { PolicyKey } from '../types';
 
 interface PricingSectionProps {
@@ -33,13 +33,12 @@ export function PricingSection({ onOpenQuiz, onOpenPolicy }: PricingSectionProps
             <span className="pr__tag">One-time</span>
           </div>
 
-          <div className="pr__price" aria-label={`${DISPLAY_PRICE.amount} US dollars`}>
-            <span className="pr__sym">{DISPLAY_PRICE.symbol}</span>
-            <span className="pr__amt">{DISPLAY_PRICE.amount}</span>
-            <span className="pr__cur">{DISPLAY_PRICE.currency}</span>
+          <div className="pr__price" role="img" aria-label={PRICE.spoken}>
+            <span className="pr__sym" aria-hidden="true">{PRICE.symbol}</span>
+            <span className="pr__amt" aria-hidden="true">{PRICE.amount}</span>
+            <span className="pr__cur" aria-hidden="true">{PRICE.currency}</span>
           </div>
           <p className="pr__terms">One-time payment · No subscription</p>
-          <p className="pr__fx">{DISPLAY_PRICE.checkoutNote}</p>
 
           <ul className="pr__list">
             {INCLUDED.map((item) => (

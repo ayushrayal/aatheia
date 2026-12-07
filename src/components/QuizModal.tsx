@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { MouseEvent } from 'react';
 import { ArrowLeft, ArrowRight, Camera, FileText, Info, LockKeyhole, RotateCcw, Clock3 } from 'lucide-react';
 import { PHOTO_GUIDELINES, firstUnanswered } from '../data/quiz';
-import { DISPLAY_PRICE } from '../data/pricing';
+import { PRICE } from '../data/pricing';
 import { useQuizFlow } from '../hooks/useQuizFlow';
 import { MOTION, gsap, prefersReducedMotion } from '../lib/motion';
 import type { QuizState } from '../types/quiz';
@@ -227,11 +227,8 @@ export function QuizModal({ isOpen, quizState, onUpdateState, onClose }: QuizMod
                 </ul>
                 <div className="qz-rcpt__total">
                   <span>Total · one-time</span>
-                  <b>₹1,499</b>
-                  <small>
-                    Charged in INR. ≈ {DISPLAY_PRICE.symbol}
-                    {DISPLAY_PRICE.amount} {DISPLAY_PRICE.currency}, approximate conversion.
-                  </small>
+                  <b>{PRICE.label}</b>
+                  <small>{PRICE.currency} · No subscription</small>
                 </div>
               </div>
 
@@ -252,7 +249,7 @@ export function QuizModal({ isOpen, quizState, onUpdateState, onClose }: QuizMod
                   <ArrowLeft size={16} aria-hidden="true" /> Back
                 </button>
                 <button type="button" className="btn" disabled>
-                  Pay ₹1,499 (not connected)
+                  Pay {PRICE.label} (not connected)
                 </button>
                 <button type="button" className="btn-link qz-stage__close" onClick={onClose}>
                   Close prototype

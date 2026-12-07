@@ -61,9 +61,10 @@ Rules: transform and opacity only; nothing pinned or scroll-jacked; every GSAP c
 - [x] One `h1`, no skipped heading levels, every image has alt text, every button has an accessible name, visible focus rings, AA contrast for small labels.
 - [x] No API keys or secrets in the client. The only setting is `VITE_API_BASE_URL`.
 - [x] No fake success states: photo upload and payment clearly say they are not connected.
-- [x] Displayed USD price is labelled as an approximate conversion; checkout shows the real INR charge.
+- [x] One central price (`PRICE` in `src/data/pricing.ts`): every customer-facing price (hero, info strip, pricing, FAQ, quiz checkout, meta description) shows $16.16 USD. No ₹/INR appears anywhere in the interface.
 
 ### Needs a decision or content from you
+- [ ] **Payment currency:** the site displays $16.16 USD only. When the payment gateway is set up it must charge exactly $16.16 in USD (Razorpay needs international payments enabled for USD), or the displayed price must change first. The unused developer type `PaymentOrder` in `src/types/index.ts` still describes an INR order (149900 paise); update it when the real checkout is built. It is not shown to customers.
 - [ ] **Domain:** canonical, Open Graph and sitemap assume `https://aatheia.com/`. Change these in `index.html`, `public/robots.txt` and `public/sitemap.xml` if the site goes live elsewhere.
 - [ ] **Placeholder policy copy:** several lines are still worded as pre-launch notes and must be replaced with final text (not invented by us):
   - "Before you start": privacy, refunds and "Official business identity… will be shown here before launch".
@@ -81,7 +82,7 @@ Nothing below exists yet. `src/services/aatheiaApi.ts` defines the client-side c
 |---|---|
 | Questionnaire submission | API endpoint + database to store answers against an order |
 | Photo submission | Signed-URL upload to private storage, file checks, retention/deletion job, published photo policy |
-| Payment | Razorpay (INR) account and keys **on the server**, order creation, webhook-verified payment confirmation. If USD charging is wanted, a USD-enabled payment setup first |
+| Payment | Payment gateway able to charge USD (e.g. Razorpay with international payments, or Stripe), keys **on the server**, order creation, webhook-verified confirmation |
 | Order management | Order records, statuses, the 48-hour delivery clock (from payment + complete submission) |
 | Guide production + delivery | Internal workflow to produce the PDF; time-limited download link or email delivery |
 | Revisions | Request intake (form or email), tracking of the one free revision |
