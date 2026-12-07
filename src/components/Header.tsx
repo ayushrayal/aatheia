@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/navigation';
 
@@ -38,6 +39,25 @@ export function Header({
     </>
   );
 
+  // Scroll spy: underline the section currently being read.
+  const [activeHref, setActiveHref] = useState<string | null>(null);
+  useEffect(() => {
+    const targets = [
+      document.querySelector<HTMLElement>('.hero'),
+      ...NAV_LINKS.map((l) => document.querySelector<HTMLElement>(l.href)),
+    ].filter((el): el is HTMLElement => Boolean(el));
+    if (!targets.length || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActiveHref(hit.target.classList.contains('hero') ? null : `#${hit.target.id}`);
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <header id="hd">
       <div className="w">
@@ -47,7 +67,12 @@ export function Header({
 
         <nav aria-label="Primary navigation">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href}>
+            <a
+              key={link.href}
+              href={link.href}
+              className={activeHref === link.href ? 'is-active' : undefined}
+              aria-current={activeHref === link.href ? 'location' : undefined}
+            >
               {link.label}
             </a>
           ))}

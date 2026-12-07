@@ -54,16 +54,18 @@
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.35s var(--ease);
 }
 
 #hd nav a:hover,
-#hd nav a:focus-visible {
+#hd nav a:focus-visible,
+#hd nav a.is-active {
   opacity: 1;
 }
 
 #hd nav a:hover::after,
-#hd nav a:focus-visible::after {
+#hd nav a:focus-visible::after,
+#hd nav a.is-active::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -117,7 +119,7 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
-  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+  transition: opacity 0.3s ease, transform 0.35s var(--ease),
     visibility 0s linear 0.35s;
 }
 
@@ -125,7 +127,7 @@
   opacity: 1;
   visibility: visible;
   transform: none;
-  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+  transition: opacity 0.3s ease, transform 0.35s var(--ease), visibility 0s;
 }
 
 .menu-links {
@@ -143,7 +145,7 @@
   letter-spacing: -0.01em;
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease);
 }
 
 .menu.on .menu-links a {
@@ -379,7 +381,7 @@
 
 @media (max-width: 760px) {
   .hero .eb {
-    font-size: 0.6875rem;
+    font-size: var(--text-2xs);
     letter-spacing: 0.16em;
     margin-bottom: 12px;
   }
@@ -553,7 +555,7 @@
   grid-template-columns: repeat(var(--seg-n, 2), minmax(0, 1fr));
   padding: 4px;
   border: 1px solid var(--lineD);
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.04);
 }
 
@@ -564,7 +566,7 @@
   min-height: 40px;
   padding: 0 18px;
   border: 0;
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: none;
   color: #b4c1d2;
   font-size: var(--text-xs);
@@ -594,9 +596,9 @@
   bottom: 4px;
   left: 4px;
   width: calc((100% - 8px) / var(--seg-n, 2));
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: var(--cream);
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.45s var(--ease);
 }
 
 .seg[data-active='w'] .seg__thumb {
@@ -647,7 +649,7 @@
   aspect-ratio: 16 / 9;
   max-height: 80vh;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: var(--navy2);
   cursor: ew-resize;
   touch-action: pan-y;
@@ -724,12 +726,12 @@
   bottom: 18px;
   z-index: 2;
   padding: 6px 12px;
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: rgba(11, 22, 38, 0.42);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: #fff;
-  font-size: 0.6875rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   pointer-events: none;
@@ -758,7 +760,7 @@
   gap: 4px;
   padding: 16px 18px;
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   background: rgba(111, 136, 166, 0.1);
 }
 
@@ -848,7 +850,7 @@
   .ba {
     aspect-ratio: 4 / 5;
     max-height: 72svh;
-    border-radius: 12px;
+    border-radius: var(--r-md);
   }
 
   .ba img {
@@ -895,7 +897,7 @@
     align-items: baseline;
     gap: 10px;
     padding: 11px 14px;
-    border-radius: 10px;
+    border-radius: var(--r-sm);
   }
 
   .feature-card b {
@@ -919,7 +921,7 @@
   margin: clamp(26px, 3.5vw, 40px) 0 clamp(24px, 3vw, 36px);
   padding: 4px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--paper);
   box-shadow: 0 8px 24px -18px rgba(11, 22, 38, 0.35);
   overflow-x: auto;
@@ -939,7 +941,7 @@
   margin: 0;
   padding: 9px 15px 11px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: none;
   transition: background 0.2s ease;
 }
@@ -990,7 +992,7 @@
   position: relative;
   aspect-ratio: 5 / 4;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: var(--bl);
 }
 
@@ -1053,7 +1055,7 @@
   font-size: var(--text-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 
 .us {
@@ -1070,7 +1072,7 @@
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 
 .sws {
@@ -1155,7 +1157,7 @@
 .sc__track:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 4px;
-  border-radius: 14px;
+  border-radius: var(--r-md);
 }
 
 .sc__slide {
@@ -1163,12 +1165,12 @@
   flex: 0 0 var(--sc-w);
   margin: 0;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: var(--bl);
   scroll-snap-align: center;
   opacity: 0.45;
   transform: scale(0.94);
-  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 0.4s ease, transform 0.45s var(--ease);
 }
 
 .sc__slide.is-active {
@@ -1190,10 +1192,10 @@
   left: 12px;
   bottom: 12px;
   padding: 6px 12px;
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: rgba(250, 247, 240, 0.92);
   color: var(--navy);
-  font-size: 0.6875rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1249,7 +1251,7 @@
 .sc__dot span {
   width: 8px;
   height: 8px;
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: rgba(11, 22, 38, 0.22);
   transition: width 0.3s ease, background 0.3s ease;
 }
@@ -1290,7 +1292,7 @@
   padding: 0;
   background: none;
   color: var(--mute);
-  font-size: 0.6875rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.16em;
 }
 
@@ -1311,7 +1313,7 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   background: #fff;
 }
 
@@ -1336,7 +1338,7 @@
   height: auto;
   gap: 10px;
   padding: 16px 18px;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   background: rgba(11, 22, 38, 0.86);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);

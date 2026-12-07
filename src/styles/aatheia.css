@@ -9,8 +9,36 @@
   --line: #0b162624;
   --lineD: #ffffff26;
   --pad: clamp(20px, 5vw, 64px);
+  /* Small blue text on light backgrounds (AA contrast); --blue stays for
+     display italics and dark sections. */
+  --blue-ink: #4d6686;
+
+  /* Radius: chips/small controls · cards/photos · feature panels */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 99px;
+
+  /* Surfaces */
+  --lift: 0 30px 60px -36px rgba(11, 22, 38, 0.45);
+  --shadow-sm: 0 1px 2px rgba(11, 22, 38, 0.04), 0 2px 8px -4px rgba(11, 22, 38, 0.08);
+
+  /* Spacing */
+  --sec: clamp(64px, 10vw, 148px);
+  --gap-card: 16px;
+
+  /* Buttons */
+  --btn-h: 48px;
+  --btn-h-lg: 52px;
+
+  /* Motion */
+  --ease: var(--ease);
+  --t-fast: 0.2s;
+  --t-med: 0.4s;
+  --t-slow: 0.7s;
 
   /* 9-step editorial type scale */
+  --text-2xs: 0.6875rem;                    /* 11px, uppercase labels only */
   --text-xs: 0.75rem;                       /* 12px */
   --text-sm: 0.875rem;                      /* 14px */
   --text-base: 1rem;                        /* 16px */
@@ -92,7 +120,7 @@ button {
   font-size: var(--text-xs);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--blue-ink);
   margin-bottom: 16px;
 }
 
@@ -130,6 +158,14 @@ button {
   color: var(--cream);
 }
 
+.dk .eb {
+  color: var(--blue);
+}
+
+.bt .h em {
+  color: #5d7696;
+}
+
 .dk .lead {
   color: #b4c1d2;
 }
@@ -156,18 +192,25 @@ button {
   color: var(--cream);
   border-radius: 99px;
   padding: 13px 26px;
-  min-height: 48px;
+  min-height: var(--btn-h);
   font-weight: 600;
   font-size: var(--text-sm);
   letter-spacing: 0.05em;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease,
+    box-shadow 0.3s var(--ease);
 }
 
 .btn:hover:not(:disabled) {
   transform: translateY(-2px);
   background: #1c3250;
+  box-shadow: 0 14px 28px -18px rgba(11, 22, 38, 0.6);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.08s;
 }
 
 .dk .btn {
@@ -290,7 +333,7 @@ button {
 }
 
 section {
-  padding: clamp(76px, 11vw, 160px) 0;
+  padding: var(--sec) 0;
 }
 
 .small {
@@ -530,7 +573,7 @@ section {
   max-height: min(86vh, 900px);
   background: var(--paper);
   color: var(--navy);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -597,40 +640,11 @@ section {
   }
 }
 
-/* Quiz overlay */
-.sum {
-  margin: 26px 0;
-}
 
-.sum div {
-  display: flex;
-  gap: 14px;
-  justify-content: space-between;
-  align-items: baseline;
-  border-top: 1px solid var(--line);
-  padding: 12px 0;
-  font-size: var(--text-base);
-}
-
-.sum span {
-  color: var(--mute);
-  min-width: 120px;
-}
-
-.sum b {
-  font-weight: 500;
-  flex: 1;
-}
-
-.note {
-  background: var(--bl);
-  padding: 12px 16px;
-  font-size: var(--text-sm);
-  margin: 0 0 22px;
-}
-
-.act2 {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+/* Shown for the instant the quiz code is still arriving */
+.qz-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--cream);
 }

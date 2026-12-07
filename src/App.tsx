@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { ApproachSection } from './components/ApproachSection';
 import { BeforeYouStartSection } from './components/BeforeYouStartSection';
 import { FaqSection } from './components/FaqSection';
@@ -9,11 +9,9 @@ import { Hero } from './components/Hero';
 import { InfoBar } from './components/InfoBar';
 import { MobileMenu } from './components/MobileMenu';
 import { PersonalisationSection } from './components/PersonalisationSection';
-import { PolicyModal } from './components/PolicyModal';
 import { PricingSection } from './components/PricingSection';
 import { ProcessSection } from './components/ProcessSection';
 import { QuizIntroSection } from './components/QuizIntroSection';
-import { QuizModal } from './components/QuizModal';
 import { ReviewsSection } from './components/ReviewsSection';
 import { SampleGuideSection } from './components/SampleGuideSection';
 import { StickyMobileCta } from './components/StickyMobileCta';
@@ -30,6 +28,20 @@ import {
 import type { PolicyKey, QuizState } from './types';
 
 const QUIZ_STORAGE_KEY = 'aatheia_quiz_v2';
+
+// The quiz and policy dialogs load on first use, keeping the first page load light.
+const QuizModal = lazy(() => import('./components/QuizModal').then((m) => ({ default: m.QuizModal })));
+const PolicyModal = lazy(() =>
+  import('./components/PolicyModal').then((m) => ({ default: m.PolicyModal }))
+);
+
+/** Warm the quiz chunk as soon as the visitor shows intent. */
+let quizPrefetched = false;
+function prefetchQuiz() {
+  if (quizPrefetched) return;
+  quizPrefetched = true;
+  void import('./components/QuizModal');
+}
 
 function loadSavedQuizState(): QuizState {
   try {
@@ -52,6 +64,15 @@ export function App() {
 
   const { answered: answeredCount, total: totalCount } = countAnswered(quizState);
   const quizComplete = isQuizComplete(quizState);
+
+  // Fetch the quiz code in the background once the page has settled.
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    const id = w.requestIdleCallback ? w.requestIdleCallback(prefetchQuiz) : window.setTimeout(prefetchQuiz, 2500);
+    return () => {
+      if (!w.requestIdleCallback) window.clearTimeout(id);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -117,18 +138,26 @@ export function App() {
       <Footer onOpenPolicy={setActivePolicy} />
       <StickyMobileCta onOpenQuiz={handleOpenQuiz} />
 
-      <PolicyModal
-        activePolicy={activePolicy}
-        onClose={() => setActivePolicy(null)}
-        onSelect={setActivePolicy}
-      />
+      {activePolicy && (
+        <Suspense fallback={null}>
+          <PolicyModal
+            activePolicy={activePolicy}
+            onClose={() => setActivePolicy(null)}
+            onSelect={setActivePolicy}
+          />
+        </Suspense>
+      )}
 
-      <QuizModal
-        isOpen={isQuizOpen}
-        quizState={quizState}
-        onUpdateState={setQuizState}
-        onClose={handleCloseQuiz}
-      />
+      {isQuizOpen && (
+        <Suspense fallback={<div className="qz-loading" role="status" aria-label="Loading the style quiz" />}>
+          <QuizModal
+            isOpen={isQuizOpen}
+            quizState={quizState}
+            onUpdateState={setQuizState}
+            onClose={handleCloseQuiz}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

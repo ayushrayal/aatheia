@@ -252,7 +252,7 @@ export function getQuestionArtwork(questionId: string, path: QuizPath | null): Q
   const w = path === 'women';
   const half = w ? 'right' : 'left';
   const id = questionId;
-  if (id === 'S01') return art('quiz-entry-refined-v2.png', 'Masculine and feminine styling examples');
+  if (id === 'S01') return art('quiz-entry-refined-v2.webp', 'Masculine and feminine styling examples');
   if (id === 'AGE01' || id === 'B02') return null;
   if (id === 'B03') return art(`options/build-${w ? 1 : 0}.jpg`, 'Fictional fully clothed adult build reference');
   if (id === 'C01') return art('quiz-entry.png', 'Two fictional outfit directions', half);
@@ -282,7 +282,7 @@ export function getQuestionArtwork(questionId: string, path: QuizPath | null): Q
  */
 export function getPathOptionArtwork(value: string): QuestionArtwork {
   return art(
-    'quiz-entry-refined-v2.png',
+    'quiz-entry-refined-v2.webp',
     value === 'Women’s' ? 'Feminine styling example' : 'Masculine styling example',
     value === 'Women’s' ? 'right' : 'left'
   );

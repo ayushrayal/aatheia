@@ -77,11 +77,13 @@ export function Hero({ onOpenQuiz }: HeroProps) {
             alt="Man in a blue knit vest and white shirt"
             className="m"
             src="/assets/difference/him-style-direction.webp"
+            fetchPriority="high"
           />
           <img
             alt="Woman with a textured cut and leather jacket"
             className="s"
             src="/assets/difference/her-style-direction.webp"
+            decoding="async"
           />
           <span className="tg" style={{ left: '50%', top: '5%' }}>
             Hair

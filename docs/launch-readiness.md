@@ -1,0 +1,89 @@
+# AATHEIA – Launch readiness
+
+Status as of 7 December 2026. Companion file: `docs/question-inventory.md` (every question, option and display rule).
+
+## 1. Design system
+
+All tokens live in `:root` in `src/styles/aatheia.css`; the homepage (`home-top.css`, `home-bottom.css`) and the quiz (`quiz.css`) read from them.
+
+| Area | Rule |
+|---|---|
+| Fonts | Existing system stack, unchanged. Weights: 200–300 display, 400 body, 500 card titles, 600 buttons/labels. |
+| Type scale | `--text-2xs` 11px (uppercase labels only) · `xs` 12 · `sm` 14 · `base` 16 · `md` 16–19 · `lg` 18–24 · `xl` 24–38 · `2xl` 34–76 (section headings) · `3xl` 44–118 (hero) |
+| Headings | `.h.h2` for every section heading, italic `<em>` in brand blue for the second line. Cards use `h3` at `--text-md`/500. One `h1` per page; no skipped levels. |
+| Labels | `.eb` eyebrow: 12px, 0.2em tracking, uppercase, `--blue-ink` on light, `--blue` on dark. |
+| Colour | Existing palette. Added `--blue-ink` (#4d6686), a deeper shade of the brand blue used only for small text on light backgrounds (AA contrast 4.6–5.5:1; the original blue was 2.9–3.4:1). |
+| Radius | `--r-sm` 8px chips/small controls · `--r-md` 16px cards and photos · `--r-lg` 24px feature panels · pill for buttons. |
+| Surfaces | 1px `--line` borders; one soft `--lift` shadow for raised/hovered cards; `--shadow-sm` for quiz cards. |
+| Spacing | `--sec` section padding (64–148px), `--pad` page gutter, `--gap-card` 16px. |
+| Buttons | `--btn-h` 48px, `--btn-h-lg` 52px (quiz, pricing). Hover: lift + soft shadow. Press: scale 0.98. |
+
+## 2. Motion system
+
+| Layer | Tool | Timing |
+|---|---|---|
+| Page scroll | Lenis (wheel/trackpad only; touch stays native), driven by GSAP's ticker, paused while any dialog is open, off for reduced motion | lerp 0.11 |
+| Section reveals | GSAP ScrollTrigger batch, once, opacity + 22px rise | 0.8s `power2.out`, 0.08s stagger |
+| Signature moments | Process line fill (scrubbed), personalisation flow, sample-guide page turn, CTA portrait reveal, heading word reveal | 0.55–1.1s |
+| Quiz | Screen slide/fade + staggered answer cards (first 12, opacity/transform only) + selection pop | 0.32s / 0.4s |
+| Micro-interactions | CSS transitions on `--ease` (cubic-bezier .2,.7,.2,1) | `--t-fast` 0.2s / `--t-med` 0.4s |
+
+Rules: transform and opacity only; nothing pinned or scroll-jacked; every GSAP context is reverted on unmount; `prefers-reduced-motion` disables Lenis, reveals, autoplay and the marquee.
+
+## 3. Test report (rendered in Chromium via Playwright)
+
+| Area | Result |
+|---|---|
+| Viewports 360, 375, 430, 768, 820, 1024, 1440, 1920 | No horizontal overflow, no off-screen text or buttons, no broken images |
+| Console / network | No errors, no failed requests |
+| Navigation | All 5 menu links (desktop + mobile menu) land 76px from the top, directly under the header; scroll-spy underline follows the section |
+| CTAs | Hero, sticky bar, quiz intro, pricing, final CTA all open the quiz |
+| Carousels | What's inside chapters, colour palettes, accessories, Closer Look: dots, arrows, swipe; no autoplay |
+| Testimonials | Phones: continuous seamless loop, drag to move, no pause button. Tablet/desktop: arrow-driven row. Quotes never clipped |
+| PDF sample | Next/previous, 29 thumbnails, swipe, full-screen view with keys and Escape |
+| FAQ | One answer open at a time, topic filters, 56px+ touch targets |
+| Policies | Footer and section links open the right policy; tabs switch between all seven |
+| Quiz – routing | Men's 22–42 screens, women's 21–39; all 25 branch scenarios produce the exact expected screen sequence and counter |
+| Quiz – behaviour | Back/Continue, validation messages, answer persistence, resume after reload, edit from summary (asks newly applicable questions), path switch clears the other path's answers, Enter submits number fields |
+| Quiz – layout | Every screen checked at phone, tablet and desktop sizes, including keyboard-open on phones |
+| Photo + payment steps | Reached from the summary; Back works; payment button is honestly disabled |
+| Reduced motion | Content fully visible, no smooth scroll, marquee becomes a normal scroller |
+
+## 4. Production-readiness checklist
+
+### Done in this release
+- [x] TypeScript strict build passes (`tsc -b && vite build`), minified assets.
+- [x] Quiz and policy dialogs load on demand; quiz code prefetched when the browser is idle.
+- [x] Quiz entry image 1.8 MB PNG → 56 KB WebP. Hero image preloaded with high priority.
+- [x] Title, meta description, canonical, Open Graph/Twitter card (`/og-image.jpg`), theme colour, favicon (SVG + Apple touch icon).
+- [x] `robots.txt` and `sitemap.xml`.
+- [x] Organization structured data with only verified facts (name, URL, email, Mumbai address).
+- [x] One `h1`, no skipped heading levels, every image has alt text, every button has an accessible name, visible focus rings, AA contrast for small labels.
+- [x] No API keys or secrets in the client. The only setting is `VITE_API_BASE_URL`.
+- [x] No fake success states: photo upload and payment clearly say they are not connected.
+- [x] Displayed USD price is labelled as an approximate conversion; checkout shows the real INR charge.
+
+### Needs a decision or content from you
+- [ ] **Domain:** canonical, Open Graph and sitemap assume `https://aatheia.com/`. Change these in `index.html`, `public/robots.txt` and `public/sitemap.xml` if the site goes live elsewhere.
+- [ ] **Placeholder policy copy:** several lines are still worded as pre-launch notes and must be replaced with final text (not invented by us):
+  - "Before you start": privacy, refunds and "Official business identity… will be shown here before launch".
+  - FAQ: revisions ("should be confirmed in the published service terms"), personal data, refunds.
+  - Photo step: "Aatheia must publish its verified photo access, storage and deletion policy…".
+- [ ] **Storage wording:** the Privacy policy says answers are saved in the browser's *local storage*; the site actually uses *session storage* (cleared when the tab closes). Align the policy or the code.
+- [ ] **Testimonials:** confirm written permission to publish each customer photo and quote.
+- [ ] **Unused files** (not loaded by the site, safe to delete): `public/assets/categories/*` except `aatheia_fragrance.webp`; `public/assets/images/i3, i5, i6, i7.jpg`; `public/assets/quiz/quiz-entry-refined-v2.png` (replaced by the `.webp`).
+
+## 5. Backend and integrations still required
+
+Nothing below exists yet. `src/services/aatheiaApi.ts` defines the client-side calls, but no server answers them and the site does not call them.
+
+| Capability | Needed |
+|---|---|
+| Questionnaire submission | API endpoint + database to store answers against an order |
+| Photo submission | Signed-URL upload to private storage, file checks, retention/deletion job, published photo policy |
+| Payment | Razorpay (INR) account and keys **on the server**, order creation, webhook-verified payment confirmation. If USD charging is wanted, a USD-enabled payment setup first |
+| Order management | Order records, statuses, the 48-hour delivery clock (from payment + complete submission) |
+| Guide production + delivery | Internal workflow to produce the PDF; time-limited download link or email delivery |
+| Revisions | Request intake (form or email), tracking of the one free revision |
+| Customer communication | Transactional email (order confirmation, photo reminders, delivery, revision) via a provider such as Postmark/SES |
+| Analytics/consent | Only if wanted; the cookie policy must be updated first |

@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Camera, FileText, Info, LockKeyhole, RotateCcw, Clock3 } from 'lucide-react';
 import { PHOTO_GUIDELINES, firstUnanswered } from '../data/quiz';
+import { DISPLAY_PRICE } from '../data/pricing';
 import { useQuizFlow } from '../hooks/useQuizFlow';
 import { MOTION, gsap, prefersReducedMotion } from '../lib/motion';
 import type { QuizState } from '../types/quiz';
@@ -54,8 +55,21 @@ export function QuizModal({ isOpen, quizState, onUpdateState, onClose }: QuizMod
       { opacity: 0, x: flow.direction === 'back' ? -16 : 16 },
       { opacity: 1, x: 0, duration: MOTION.quick, ease: MOTION.ease, clearProps: 'transform,opacity' }
     );
+    // Answer cards settle in just after the question (first dozen only; opacity
+    // and transform only, so nothing shifts and taps are never blocked).
+    const cards = Array.from(
+      el.querySelectorAll<HTMLElement>('.qz-option, .qz-pic, .qz-region, .qz-field, .qz-ph, .qz-rcpt')
+    ).slice(0, 12);
+    const cardTween = cards.length
+      ? gsap.fromTo(
+          cards,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.4, ease: MOTION.ease, stagger: 0.035, delay: 0.06, clearProps: 'transform,opacity' }
+        )
+      : null;
     return () => {
       tween.kill();
+      cardTween?.kill();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, screenKey]);
@@ -131,32 +145,45 @@ export function QuizModal({ isOpen, quizState, onUpdateState, onClose }: QuizMod
           )}
 
           {screen === 'photo' && (
-            <div key="screen-photo" className="qz-screen qz-screen--fwd qz-legacy">
-              <div className="eb">Your photos</div>
-              <h2 ref={headingRef} tabIndex={-1}>
-                A clearer picture of you.
-              </h2>
-              <p className="hint">
-                Use these photo guidelines when the secure upload step is connected. This local
-                preview does not upload or store images.
-              </p>
-
-              <div className="sum">
-                {PHOTO_GUIDELINES.map((item) => (
-                  <div key={item.label}>
-                    <span>{item.label}</span>
-                    <b>{item.instruction}</b>
-                  </div>
-                ))}
+            <div key="screen-photo" className="qz-screen qz-screen--fwd qz-stage">
+              <div className="qz-head">
+                <p className="qz-eyebrow">Step 2 of 3 · Your photos</p>
+                <h2 className="qz-title" ref={headingRef} tabIndex={-1}>
+                  A clearer picture of you.
+                </h2>
+                <p className="qz-helper">
+                  Use these photo guidelines when the secure upload step is connected. This local
+                  preview does not upload or store images.
+                </p>
               </div>
 
-              <p className="note">
-                Privacy before upload: Aatheia must publish its verified photo access, storage and
-                deletion policy before collecting personal photos. No upload is active in this
-                prototype.
+              <ol className="qz-photos">
+                {PHOTO_GUIDELINES.map((item, i) => {
+                  const [num, ...rest] = item.label.split(' · ');
+                  const optional = num === 'Optional';
+                  return (
+                    <li key={item.label} className={`qz-ph${optional ? ' qz-ph--optional' : ''}`}>
+                      <span className="qz-ph__icon" aria-hidden="true">
+                        <Camera size={16} strokeWidth={1.5} />
+                      </span>
+                      <span className="qz-ph__num">{optional ? 'Optional' : num ?? String(i + 1)}</span>
+                      <b className="qz-ph__name">{rest.join(' · ') || item.label}</b>
+                      <p>{item.instruction}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              <p className="qz-callout" role="note">
+                <LockKeyhole size={16} strokeWidth={1.5} aria-hidden="true" />
+                <span>
+                  Privacy before upload: Aatheia must publish its verified photo access, storage and
+                  deletion policy before collecting personal photos. No upload is active in this
+                  prototype.
+                </span>
               </p>
 
-              <div className="act2">
+              <div className="qz-stage__acts">
                 <button
                   type="button"
                   className="btn btn--outline"
@@ -172,35 +199,51 @@ export function QuizModal({ isOpen, quizState, onUpdateState, onClose }: QuizMod
           )}
 
           {screen === 'pay' && (
-            <div key="screen-pay" className="qz-screen qz-screen--fwd qz-legacy">
-              <h2 ref={headingRef} tabIndex={-1}>
-                Your personal style guide
-              </h2>
-              <p className="note">
-                Checkout preview only. No payment is taken and no order is submitted in this
-                website prototype.
-              </p>
+            <div key="screen-pay" className="qz-screen qz-screen--fwd qz-stage">
+              <div className="qz-head">
+                <p className="qz-eyebrow">Step 3 of 3 · Payment</p>
+                <h2 className="qz-title" ref={headingRef} tabIndex={-1}>
+                  Your personal style guide
+                </h2>
+              </div>
 
-              <div className="sum">
-                <div>
-                  <span>Guide</span>
-                  <b>Personalised digital PDF, eight chapters</b>
-                </div>
-                <div>
-                  <span>Includes</span>
-                  <b>One free revision</b>
-                </div>
-                <div>
-                  <span>Delivery</span>
-                  <b>Within 48 hours after payment and complete answers/photos</b>
-                </div>
-                <div>
-                  <span>Total</span>
-                  <b>₹1,499 · one-time</b>
+              <div className="qz-rcpt">
+                <ul className="qz-rcpt__lines">
+                  <li>
+                    <FileText size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <span>Guide</span>
+                    <b>Personalised digital PDF, eight chapters</b>
+                  </li>
+                  <li>
+                    <RotateCcw size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <span>Includes</span>
+                    <b>One free revision</b>
+                  </li>
+                  <li>
+                    <Clock3 size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <span>Delivery</span>
+                    <b>Within 48 hours after payment and complete answers/photos</b>
+                  </li>
+                </ul>
+                <div className="qz-rcpt__total">
+                  <span>Total · one-time</span>
+                  <b>₹1,499</b>
+                  <small>
+                    Charged in INR. ≈ {DISPLAY_PRICE.symbol}
+                    {DISPLAY_PRICE.amount} {DISPLAY_PRICE.currency}, approximate conversion.
+                  </small>
                 </div>
               </div>
 
-              <div className="act2">
+              <p className="qz-callout qz-callout--warn" role="note">
+                <Info size={16} strokeWidth={1.5} aria-hidden="true" />
+                <span>
+                  Checkout preview only. No payment is taken and no order is submitted in this
+                  website prototype.
+                </span>
+              </p>
+
+              <div className="qz-stage__acts">
                 <button
                   type="button"
                   className="btn btn--outline"
@@ -211,7 +254,7 @@ export function QuizModal({ isOpen, quizState, onUpdateState, onClose }: QuizMod
                 <button type="button" className="btn" disabled>
                   Pay ₹1,499 (not connected)
                 </button>
-                <button type="button" className="btn btn--outline" onClick={onClose}>
+                <button type="button" className="btn-link qz-stage__close" onClick={onClose}>
                   Close prototype
                 </button>
               </div>

@@ -45,6 +45,19 @@ export function QuizHeader({ counter, progress, sections, currentSection, onClos
         <i style={{ transform: `scaleX(${pct / 100})` }} />
       </div>
 
+      {currentSection && (
+        <p className="qz-top__section" aria-hidden="true">
+          <span>{currentSection}</span>
+          {sections.length > 1 && (
+            <span className="qz-top__dots">
+              {sections.map((s, i) => (
+                <i key={s} className={i < currentIndex ? 'is-done' : i === currentIndex ? 'is-current' : ''} />
+              ))}
+            </span>
+          )}
+        </p>
+      )}
+
       {sections.length > 1 && (
         <ol className="qz-steps" aria-label="Sections">
           {sections.map((s, i) => (

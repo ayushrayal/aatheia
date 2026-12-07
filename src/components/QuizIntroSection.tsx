@@ -7,7 +7,7 @@ interface QuizIntroSectionProps {
 
 export function QuizIntroSection({ onOpenQuiz }: QuizIntroSectionProps) {
   return (
-    <section className="qs bt" id="quiz-intro">
+    <section className="qs" id="quiz-intro">
       <div className="w">
         <div>
           <div className="eb">Start your style quiz</div>
