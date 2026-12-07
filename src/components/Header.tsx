@@ -3,6 +3,8 @@ import { NAV_LINKS } from '../data/navigation';
 
 interface HeaderProps {
   answeredCount: number;
+  totalCount: number;
+  isQuizComplete: boolean;
   isQuizOpen: boolean;
   isMobileMenuOpen: boolean;
   onOpenQuiz: () => void;
@@ -11,14 +13,30 @@ interface HeaderProps {
 
 export function Header({
   answeredCount,
+  totalCount,
+  isQuizComplete,
   isQuizOpen,
   isMobileMenuOpen,
   onOpenQuiz,
   onToggleMobileMenu,
 }: HeaderProps) {
   const showResume = answeredCount > 0 && !isQuizOpen;
-  const resumeLabel =
-    answeredCount === 10 ? 'Review your quiz' : `Resume quiz · ${answeredCount}/10`;
+  const resumeLabel = isQuizComplete ? (
+    <>
+      <span className="resume-btn__full">Review your quiz</span>
+      <span className="resume-btn__short">Review</span>
+    </>
+  ) : (
+    <>
+      <span className="resume-btn__full">Resume quiz</span>
+      <span className="resume-btn__short">Resume</span>
+      {totalCount > 0 && (
+        <span className="resume-btn__count">
+          {answeredCount}/{totalCount}
+        </span>
+      )}
+    </>
+  );
 
   return (
     <header id="hd">
@@ -38,6 +56,7 @@ export function Header({
         <button
           type="button"
           className={`btn btn--outline resume-btn${showResume ? ' on' : ''}`}
+          aria-label={isQuizComplete ? 'Review your quiz' : 'Resume quiz'}
           onClick={onOpenQuiz}
         >
           {resumeLabel}

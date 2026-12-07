@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { QUIZ_LENGTH_RANGE } from '../data/quiz';
 
 interface QuizIntroSectionProps {
   onOpenQuiz: () => void;
@@ -21,7 +22,10 @@ export function QuizIntroSection({ onOpenQuiz }: QuizIntroSectionProps) {
           </p>
           <div className="qf3">
             <span>
-              <b>10</b>questions
+              <b>
+                {QUIZ_LENGTH_RANGE.min}–{QUIZ_LENGTH_RANGE.max}
+              </b>
+              questions
             </span>
             <span>
               <b>≈ 3 min</b>to complete

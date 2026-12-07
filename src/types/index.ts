@@ -66,32 +66,9 @@ export interface ProcessStep {
   duration: string;
 }
 
-export interface QuizImageOption {
-  label: string;
-  imageSrc: string;
-}
-
-export interface QuizSwatchOption {
-  label: string;
-  colors: string[];
-}
-
-export interface QuizQuestion {
-  id: number;
-  shortLabel: string;
-  title: string;
-  hint: string;
-  type: 'text' | 'img' | 'sw';
-  options: string[] | QuizImageOption[] | QuizSwatchOption[];
-}
-
-export type QuizScreen = 'q' | 'done' | 'photo' | 'pay';
-
-export interface QuizState {
-  answers: Array<number | null>;
-  step: number;
-  screen: QuizScreen;
-}
+/* Questionnaire types live in ./quiz */
+export type * from './quiz';
+import type { QuizAnswerValue } from './quiz';
 
 export type PolicyKey =
   | 'About'
@@ -120,11 +97,10 @@ export interface FaqItem {
 export type PhotoSlot = 'front' | 'side' | 'full_length' | 'detail';
 
 export interface QuestionnaireSubmissionPayload {
+  /** Answers keyed by questionnaire id (S01, AGE01, C04, …). */
   answers: Array<{
-    questionId: number;
-    label: string;
-    selectedIndex: number;
-    selectedValue: string;
+    questionId: string;
+    value: QuizAnswerValue;
   }>;
   customerEmail?: string;
   draftId?: string;

@@ -20,32 +20,24 @@ import { StickyMobileCta } from './components/StickyMobileCta';
 import { VisualDirectionSection } from './components/VisualDirectionSection';
 import { WhatsInsideSection } from './components/WhatsInsideSection';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
+import {
+  countAnswered,
+  createInitialQuizState,
+  isQuizComplete,
+  sanitizeQuizState,
+} from './data/quiz';
 import type { PolicyKey, QuizState } from './types';
 
-const QUIZ_STORAGE_KEY = 'aatheia_quiz';
-
-const DEFAULT_QUIZ_STATE: QuizState = {
-  answers: Array(10).fill(null),
-  step: 0,
-  screen: 'q',
-};
+const QUIZ_STORAGE_KEY = 'aatheia_quiz_v2';
 
 function loadSavedQuizState(): QuizState {
   try {
     const raw = sessionStorage.getItem(QUIZ_STORAGE_KEY);
-    if (!raw) return DEFAULT_QUIZ_STATE;
-    const parsed = JSON.parse(raw) as Partial<QuizState>;
-    if (Array.isArray(parsed.answers) && parsed.answers.length === 10) {
-      return {
-        answers: parsed.answers,
-        step: typeof parsed.step === 'number' ? parsed.step : 0,
-        screen: parsed.screen ?? 'q',
-      };
-    }
+    if (raw) return sanitizeQuizState(JSON.parse(raw));
   } catch {
     // Ignore storage read errors
   }
-  return DEFAULT_QUIZ_STATE;
+  return createInitialQuizState();
 }
 
 export function App() {
@@ -56,7 +48,8 @@ export function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
 
-  const answeredCount = quizState.answers.filter((val) => val !== null).length;
+  const { answered: answeredCount, total: totalCount } = countAnswered(quizState);
+  const quizComplete = isQuizComplete(quizState);
 
   useEffect(() => {
     try {
@@ -69,9 +62,8 @@ export function App() {
   const handleOpenQuiz = useCallback(() => {
     setIsMobileMenuOpen(false);
     setQuizState((prev) => {
-      const done = prev.answers.filter((x) => x !== null).length;
-      if (done === 10 && prev.screen === 'q') {
-        return { ...prev, screen: 'done' };
+      if (isQuizComplete(prev) && prev.screen === 'q') {
+        return { ...prev, screen: 'done', returnToSummary: false };
       }
       return prev;
     });
@@ -86,6 +78,8 @@ export function App() {
     <>
       <Header
         answeredCount={answeredCount}
+        totalCount={totalCount}
+        isQuizComplete={quizComplete}
         isQuizOpen={isQuizOpen}
         isMobileMenuOpen={isMobileMenuOpen}
         onOpenQuiz={handleOpenQuiz}

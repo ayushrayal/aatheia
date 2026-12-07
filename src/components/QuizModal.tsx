@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react';
-import { PHOTO_GUIDELINES, QUIZ_QUESTIONS } from '../data/quiz';
-import type {
-  QuizImageOption,
-  QuizState,
-  QuizSwatchOption,
-} from '../types';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import type { MouseEvent } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { PHOTO_GUIDELINES, firstUnanswered } from '../data/quiz';
+import { useQuizFlow } from '../hooks/useQuizFlow';
+import { MOTION, gsap, prefersReducedMotion } from '../lib/motion';
+import type { QuizState } from '../types/quiz';
+import { QuestionScreen } from './quiz/QuestionScreen';
+import { QuizFooter } from './quiz/QuizFooter';
+import { QuizHeader } from './quiz/QuizHeader';
+import { QuizSummary } from './quiz/QuizSummary';
+import '../styles/quiz.css';
 
 interface QuizModalProps {
   isOpen: boolean;
@@ -14,296 +18,127 @@ interface QuizModalProps {
   onClose: () => void;
 }
 
-function getOptionLabel(
-  option: string | QuizImageOption | QuizSwatchOption
-): string {
-  return typeof option === 'string' ? option : option.label;
-}
-
-export function QuizModal({
-  isOpen,
-  quizState,
-  onUpdateState,
-  onClose,
-}: QuizModalProps) {
-  const [direction, setDirection] = useState<'' | 'bk'>('');
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+export function QuizModal({ isOpen, quizState, onUpdateState, onClose }: QuizModalProps) {
+  const flow = useQuizFlow(quizState, onUpdateState);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
-
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-
     document.addEventListener('keydown', handleKey);
     document.documentElement.style.overflow = 'hidden';
-
     return () => {
       document.removeEventListener('keydown', handleKey);
       document.documentElement.style.overflow = '';
     };
   }, [isOpen, onClose]);
 
+  // New screen: start at the top and move focus to its heading.
   useEffect(() => {
     if (!isOpen) return;
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTop = 0;
-    }
+    bodyRef.current?.scrollTo({ top: 0 });
     headingRef.current?.focus({ preventScroll: true });
-  }, [isOpen, quizState.step, quizState.screen]);
+  }, [isOpen, quizState.currentId, quizState.screen]);
+
+  // Screen transition: short slide + fade. Opacity only, so input is never blocked.
+  const screenKey = quizState.screen === 'q' ? `q-${quizState.currentId}` : quizState.screen;
+  useLayoutEffect(() => {
+    if (!isOpen || prefersReducedMotion()) return;
+    const el = bodyRef.current?.querySelector('.qz-screen');
+    if (!el) return;
+    const tween = gsap.fromTo(
+      el,
+      { opacity: 0, x: flow.direction === 'back' ? -16 : 16 },
+      { opacity: 1, x: 0, duration: MOTION.quick, ease: MOTION.ease, clearProps: 'transform,opacity' }
+    );
+    return () => {
+      tween.kill();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, screenKey]);
 
   if (!isOpen) return null;
 
-  const { answers, step, screen } = quizState;
-  const currentQuestion = QUIZ_QUESTIONS[step];
-  const selectedAnswer = answers[step];
+  const { screen, path, route, stepIndex, question } = flow;
 
-  const getAnswerLabel = (questionIndex: number): string => {
-    const chosen = answers[questionIndex];
-    if (chosen === null) return '–';
-    const opt = QUIZ_QUESTIONS[questionIndex].options[chosen];
-    return opt ? getOptionLabel(opt) : '–';
-  };
-
-  const handleSelectOption = (optionIndex: number) => {
-    onUpdateState((prev) => {
-      const nextAnswers = [...prev.answers];
-      nextAnswers[prev.step] = optionIndex;
-      return { ...prev, answers: nextAnswers };
+  /** Small confirmation "pop" on the selection marker of the tapped answer. */
+  const answerFeedback = (e: MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion()) return;
+    const target = (e.target as HTMLElement).closest('.qz-option, .qz-pic, .qz-pill, .qz-seg button');
+    if (!target) return;
+    requestAnimationFrame(() => {
+      if (!target.isConnected) return;
+      const mark = target.querySelector('.qz-mark');
+      gsap.fromTo(
+        mark ?? target,
+        { scale: mark ? 0.6 : 0.97 },
+        { scale: 1, duration: 0.35, ease: mark ? 'back.out(3)' : MOTION.ease, clearProps: 'transform' }
+      );
     });
   };
+  const missingId = screen === 'done' ? firstUnanswered(quizState) : undefined;
 
-  const handleNext = () => {
-    if (selectedAnswer === null) return;
-    setDirection('');
-    onUpdateState((prev) => {
-      if (prev.step < QUIZ_QUESTIONS.length - 1) {
-        return { ...prev, step: prev.step + 1 };
-      }
-      return { ...prev, screen: 'done' };
-    });
-  };
-
-  const handleBack = () => {
-    if (step === 0) return;
-    setDirection('bk');
-    onUpdateState((prev) => ({ ...prev, step: Math.max(0, prev.step - 1) }));
-  };
-
-  const progressWidth =
-    screen === 'q' ? `${((step + 1) / QUIZ_QUESTIONS.length) * 100}%` : '100%';
-
-  const headerCounterText =
+  const counter =
     screen === 'q'
-      ? `Question ${step + 1} of ${QUIZ_QUESTIONS.length}`
+      ? path
+        ? `Question ${stepIndex + 1} of ${route.length}`
+        : 'Question 1'
       : screen === 'done'
         ? 'Quiz complete'
         : screen === 'photo'
           ? 'Step 2 of 3 · Photos'
           : 'Step 3 of 3 · Payment';
 
-  const focusChoice = answers[1];
-  const emphasisChapters =
-    focusChoice === 0
-      ? ['Hair']
-      : focusChoice === 1
-        ? ['Brows', 'Beard', 'Skin']
-        : focusChoice === 2
-          ? ['Outfits', 'Colours']
-          : ['All eight chapters'];
+  const progress = screen === 'q' ? (path ? (stepIndex + 1) / route.length : 0.02) : 1;
 
   return (
-    <div
-      aria-label="Style quiz"
-      aria-modal="true"
-      className="quiz-overlay"
-      role="dialog"
-    >
-      <div className="qt">
-        <span className="logo">AATHEIA</span>
-        <span className="qc">{headerCounterText}</span>
-        <button
-          type="button"
-          aria-label="Close quiz"
-          className="btn-icon"
-          onClick={onClose}
-        >
-          <X size={20} aria-hidden="true" />
-        </button>
-      </div>
+    <div aria-label="Style quiz" aria-modal="true" className="qz" role="dialog">
+      <QuizHeader
+        counter={counter}
+        progress={progress}
+        sections={screen === 'q' ? flow.sections : []}
+        currentSection={screen === 'q' ? flow.currentSection : null}
+        onClose={onClose}
+      />
 
-      <div className="bar2">
-        <i style={{ width: progressWidth }} />
-      </div>
-
-      <div className="qm" ref={scrollContainerRef}>
-        <div className="qb">
+      <div className="qz-body" ref={bodyRef} onClick={answerFeedback}>
+        <div className="qz-container">
           {screen === 'q' && (
-            <div
-              key={`q-${step}`}
-              className={`qa${direction === 'bk' ? ' bk' : ''}`}
-            >
-              <h2 ref={headingRef} tabIndex={-1}>
-                {currentQuestion.title}
-              </h2>
-              <p className="hint">{currentQuestion.hint}</p>
-
-              {currentQuestion.type === 'img' ? (
-                <div
-                  className="oi"
-                  role="radiogroup"
-                  aria-label={currentQuestion.title}
-                >
-                  {(currentQuestion.options as QuizImageOption[]).map(
-                    (opt, idx) => {
-                      const isChecked = selectedAnswer === idx;
-                      return (
-                        <button
-                          key={opt.label}
-                          type="button"
-                          className="im"
-                          role="radio"
-                          aria-checked={isChecked}
-                          onClick={() => handleSelectOption(idx)}
-                        >
-                          <img src={opt.imageSrc} alt="" />
-                          <span>{opt.label}</span>
-                          {isChecked && (
-                            <div className="im-check" aria-hidden="true">
-                              <Check size={16} />
-                            </div>
-                          )}
-                        </button>
-                      );
-                    }
-                  )}
-                </div>
-              ) : (
-                <div
-                  className={`opts${
-                    currentQuestion.options.length === 3 ||
-                    currentQuestion.type === 'sw'
-                      ? ''
-                      : ' two'
-                  }`}
-                  role="radiogroup"
-                  aria-label={currentQuestion.title}
-                >
-                  {currentQuestion.options.map((opt, idx) => {
-                    const isChecked = selectedAnswer === idx;
-                    const label = getOptionLabel(opt);
-                    const colors =
-                      currentQuestion.type === 'sw'
-                        ? (opt as QuizSwatchOption).colors
-                        : null;
-
-                    return (
-                      <button
-                        key={label}
-                        type="button"
-                        className="opt"
-                        role="radio"
-                        aria-checked={isChecked}
-                        onClick={() => handleSelectOption(idx)}
-                      >
-                        <i className="d" />
-                        {label}
-                        {colors && (
-                          <span className="sq">
-                            {colors.map((hex) => (
-                              <i key={hex} style={{ background: hex }} />
-                            ))}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            <QuestionScreen
+              key={question.id}
+              ref={headingRef}
+              question={question}
+              answers={quizState.answers}
+              path={path}
+              direction={flow.direction}
+              onToggle={flow.toggle}
+              onSetValue={flow.setValue}
+              onSubmit={flow.goNext}
+            />
           )}
 
           {screen === 'done' && (
-            <div key="screen-done" className="qa">
-              <div className="eb">Quiz complete</div>
-              <h2 ref={headingRef} tabIndex={-1}>
-                Your style journey starts here.
-              </h2>
-              <p className="hint">
-                Here’s what you told us. Tap Edit to change any answer.
-              </p>
-
-              <div className="pvw">
-                <span className="eb" style={{ margin: 0 }}>
-                  A first look
-                </span>
-                <b>
-                  A {getAnswerLabel(9).toLowerCase()},{' '}
-                  {getAnswerLabel(2).toLowerCase()} starting point
-                </b>
-                <div className="chips">
-                  {emphasisChapters.map((chip) => (
-                    <span key={chip}>{chip}</span>
-                  ))}
-                </div>
-                <p className="small" style={{ margin: '12px 0 0' }}>
-                  Your answers set the direction. Your photos help personalise the
-                  recommendations. This is an early preference summary, not a final
-                  feature assessment.
-                </p>
-              </div>
-
-              <div className="sum">
-                {QUIZ_QUESTIONS.map((q, idx) => (
-                  <div key={q.id}>
-                    <span>{q.shortLabel}</span>
-                    <b>{getAnswerLabel(idx)}</b>
-                    <button
-                      type="button"
-                      className="btn-link btn-link--plain"
-                      style={{ color: 'var(--blue)' }}
-                      onClick={() => {
-                        setDirection('bk');
-                        onUpdateState((prev) => ({
-                          ...prev,
-                          step: idx,
-                          screen: 'q',
-                        }));
-                      }}
-                    >
-                      Edit
-                    </button>
-                  </div>
-                ))}
-              </div>
-
-              <div className="act2">
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => {
-                    setDirection('');
-                    onUpdateState((prev) => ({ ...prev, screen: 'photo' }));
-                  }}
-                >
-                  Continue to photo submission{' '}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+            <QuizSummary
+              ref={headingRef}
+              quizState={quizState}
+              path={path}
+              hasMissing={Boolean(missingId)}
+              onEdit={flow.editAnswer}
+            />
           )}
 
           {screen === 'photo' && (
-            <div key="screen-photo" className="qa">
+            <div key="screen-photo" className="qz-screen qz-screen--fwd qz-legacy">
               <div className="eb">Your photos</div>
               <h2 ref={headingRef} tabIndex={-1}>
                 A clearer picture of you.
               </h2>
               <p className="hint">
-                Use these photo guidelines when the secure upload step is connected.
-                This local preview does not upload or store images.
+                Use these photo guidelines when the secure upload step is connected. This local
+                preview does not upload or store images.
               </p>
 
               <div className="sum">
@@ -316,30 +151,20 @@ export function QuizModal({
               </div>
 
               <p className="note">
-                Privacy before upload: Aatheia must publish its verified photo access,
-                storage and deletion policy before collecting personal photos. No upload
-                is active in this prototype.
+                Privacy before upload: Aatheia must publish its verified photo access, storage and
+                deletion policy before collecting personal photos. No upload is active in this
+                prototype.
               </p>
 
               <div className="act2">
                 <button
                   type="button"
                   className="btn btn--outline"
-                  onClick={() => {
-                    setDirection('bk');
-                    onUpdateState((prev) => ({ ...prev, screen: 'done' }));
-                  }}
+                  onClick={() => flow.goToScreen('done', 'back')}
                 >
                   <ArrowLeft size={16} aria-hidden="true" /> Back
                 </button>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => {
-                    setDirection('');
-                    onUpdateState((prev) => ({ ...prev, screen: 'pay' }));
-                  }}
-                >
+                <button type="button" className="btn" onClick={() => flow.goToScreen('pay')}>
                   Continue to payment <ArrowRight size={16} aria-hidden="true" />
                 </button>
               </div>
@@ -347,13 +172,13 @@ export function QuizModal({
           )}
 
           {screen === 'pay' && (
-            <div key="screen-pay" className="qa">
+            <div key="screen-pay" className="qz-screen qz-screen--fwd qz-legacy">
               <h2 ref={headingRef} tabIndex={-1}>
                 Your personal style guide
               </h2>
               <p className="note">
-                Checkout preview only. No payment is taken and no order is submitted in
-                this website prototype.
+                Checkout preview only. No payment is taken and no order is submitted in this
+                website prototype.
               </p>
 
               <div className="sum">
@@ -379,10 +204,7 @@ export function QuizModal({
                 <button
                   type="button"
                   className="btn btn--outline"
-                  onClick={() => {
-                    setDirection('bk');
-                    onUpdateState((prev) => ({ ...prev, screen: 'photo' }));
-                  }}
+                  onClick={() => flow.goToScreen('photo', 'back')}
                 >
                   <ArrowLeft size={16} aria-hidden="true" /> Back
                 </button>
@@ -399,25 +221,25 @@ export function QuizModal({
       </div>
 
       {screen === 'q' && (
-        <div className="qf">
-          <button
-            type="button"
-            className="btn btn--outline"
-            style={{ visibility: step > 0 ? 'visible' : 'hidden' }}
-            onClick={handleBack}
-          >
-            <ArrowLeft size={16} aria-hidden="true" /> Back
-          </button>
-          <button
-            type="button"
-            className="btn"
-            disabled={selectedAnswer === null}
-            onClick={handleNext}
-          >
-            {step === QUIZ_QUESTIONS.length - 1 ? 'See my summary' : 'Continue'}{' '}
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-        </div>
+        <QuizFooter
+          showBack={flow.canGoBack}
+          backLabel={flow.returnToSummary ? 'Summary' : 'Back'}
+          primaryLabel={
+            flow.returnToSummary ? 'Save changes' : flow.isLastStep ? 'See my summary' : 'Continue'
+          }
+          error={flow.error}
+          onBack={flow.goBack}
+          onPrimary={flow.goNext}
+        />
+      )}
+
+      {screen === 'done' && (
+        <QuizFooter
+          showBack={false}
+          primaryLabel={missingId ? 'Answer remaining questions' : 'Continue to photo submission'}
+          onBack={flow.goBack}
+          onPrimary={missingId ? flow.answerRemaining : () => flow.goToScreen('photo')}
+        />
       )}
     </div>
   );
