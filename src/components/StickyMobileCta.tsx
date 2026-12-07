@@ -18,13 +18,18 @@ export function StickyMobileCta({ onOpenQuiz }: StickyMobileCtaProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Step aside while interactive content is on screen (the "What's inside"
-  // chapters and the "A closer look" carousel), so the bar never covers
-  // visuals, carousel controls or copy.
+  // Step aside while interactive content or another quiz button is on screen,
+  // so the bar never covers visuals, controls or copy, and never doubles up.
   useEffect(() => {
     const targets = [
       document.querySelector('#inside .xs')?.parentElement,
       document.querySelector('#visual-direction .sc'),
+      // Sections with their own controls or quiz button
+      document.querySelector('#sample .sg__controls'),
+      document.querySelector('#price .pr__cta'),
+      document.querySelector('#quiz-intro .btn'),
+      document.querySelector('.fc'),
+      document.querySelector('footer.ft'),
     ].filter((el): el is HTMLElement => Boolean(el));
     if (!targets.length || typeof IntersectionObserver === 'undefined') return;
     const visible = new Set<Element>();

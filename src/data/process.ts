@@ -56,6 +56,6 @@ export const APPROACH_PILLARS = [
   {
     title: 'Practical next steps',
     description:
-      'Each chapter should explain what to do next, from a stylist visit to wardrobe decisions.',
+      'Each chapter explains what to do next, from a stylist visit to wardrobe decisions.',
   },
 ];

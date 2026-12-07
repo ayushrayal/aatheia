@@ -20,6 +20,7 @@ import { StickyMobileCta } from './components/StickyMobileCta';
 import { VisualDirectionSection } from './components/VisualDirectionSection';
 import { WhatsInsideSection } from './components/WhatsInsideSection';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 import {
   countAnswered,
   createInitialQuizState,
@@ -41,6 +42,7 @@ function loadSavedQuizState(): QuizState {
 }
 
 export function App() {
+  useSmoothScroll();
   useRevealOnScroll();
 
   const [quizState, setQuizState] = useState<QuizState>(loadSavedQuizState);
@@ -118,6 +120,7 @@ export function App() {
       <PolicyModal
         activePolicy={activePolicy}
         onClose={() => setActivePolicy(null)}
+        onSelect={setActivePolicy}
       />
 
       <QuizModal

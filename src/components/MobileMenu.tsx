@@ -28,6 +28,7 @@ export function MobileMenu({ isOpen, onClose, onOpenQuiz }: MobileMenuProps) {
     <div
       id="mobile-menu"
       className={`menu${isOpen ? ' on' : ''}`}
+      data-lenis-prevent
       aria-hidden={!isOpen}
     >
       <nav aria-label="Mobile navigation" className="menu-links">

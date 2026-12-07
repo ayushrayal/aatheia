@@ -121,9 +121,12 @@ export interface PolicyDocument {
   content: string;
 }
 
+export type FaqTopic = 'General' | 'The analysis' | 'Your guide' | 'Privacy' | 'Support';
+
 export interface FaqItem {
   question: string;
   answer: string;
+  topic: FaqTopic;
 }
 
 /* ------------------------------------------------------------------

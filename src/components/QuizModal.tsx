@@ -95,7 +95,7 @@ export function QuizModal({ isOpen, quizState, onUpdateState, onClose }: QuizMod
   const progress = screen === 'q' ? (path ? (stepIndex + 1) / route.length : 0.02) : 1;
 
   return (
-    <div aria-label="Style quiz" aria-modal="true" className="qz" role="dialog">
+    <div aria-label="Style quiz" aria-modal="true" className="qz" role="dialog" data-lenis-prevent>
       <QuizHeader
         counter={counter}
         progress={progress}
