@@ -20,7 +20,7 @@ export function QuizHeader({ counter, progress, phaseLabel, sections, currentSec
   return (
     <div className="qz-top">
       <div className="qz-top__bar">
-        <span className="logo qz-top__logo">AATHEIA</span>
+        <span className="logo qz-top__logo">Aatheia</span>
         {phaseLabel && <span className="qz-top__phase">{phaseLabel}</span>}
         <span className="qz-top__count" aria-live="polite">
           {counter.startsWith('Question ') ? (

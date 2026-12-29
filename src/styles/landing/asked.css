@@ -1,0 +1,45 @@
+/* ---------- questions ---------- */
+.lp .qs {
+  overflow-x: clip;
+  padding-block: var(--sec) calc(var(--sec) * 0.7);
+}
+.lp .qs h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  max-width: 24ch;
+}
+.lp .qs ul {
+  margin-top: clamp(44px, 5vw, 84px);
+}
+.lp .qs li {
+  font-size: clamp(2.5rem, 6.9vw, 7.6rem);
+  padding-block: 0.17em;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.lp .qs li:nth-child(even) {
+  margin-left: auto;
+  text-align: right;
+}
+.lp .chip {
+  display: inline-block;
+  width: 1.5em;
+  height: 0.76em;
+  border-radius: 0.38em;
+  overflow: hidden;
+  vertical-align: -0.06em;
+  margin-inline: 0.06em;
+  position: relative;
+  background: var(--mist);
+}
+.lp .chip img {
+  position: absolute;
+  max-width: none;
+}
+.lp .chip.sw {
+  background: linear-gradient(90deg, #1f4fa3 0 25%, #a5482d 0 50%, #276a5b 0 75%, #e6dcc6 0);
+}
+.lp .turn {
+  margin-top: clamp(56px, 8vw, 130px);
+}

@@ -1,0 +1,67 @@
+/* ---------- what you send ---------- */
+.lp .send {
+  padding-top: var(--sec);
+}
+.lp .top2 {
+  display: grid;
+  grid-template-columns: 7.4fr 4.6fr;
+  gap: 28px 6vw;
+  align-items: end;
+}
+.lp .shots {
+  display: grid;
+  grid-template-columns: 3fr 3fr 3fr 3fr 2fr 2fr 3fr;
+  align-items: start;
+  gap: clamp(8px, 0.8vw, 14px);
+  margin-top: clamp(44px, 5vw, 88px);
+}
+.lp .shots .crop {
+  aspect-ratio: 0.752;
+  background: #b9cad9;
+}
+.lp .shots .bd .crop {
+  aspect-ratio: 0.503;
+}
+.lp .shots figcaption {
+  padding-top: 12px;
+  font-size: 0.95rem;
+  line-height: 1.36;
+}
+.lp .shots img.f {
+  width: 100%;
+  aspect-ratio: 0.752;
+  object-fit: cover;
+}
+.lp .path {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: clamp(64px, 8vw, 130px);
+  position: relative;
+}
+.lp .path::before,
+.lp .path::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--line);
+}
+.lp .path::after {
+  background: var(--ink);
+  transform: scaleX(var(--g, 1));
+  transform-origin: 0 0;
+}
+.lp .path li {
+  padding: 26px 28px 0 0;
+}
+.lp .path li h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.4rem, 1.75vw, 1.85rem);
+}
+.lp .path p {
+  font-size: 1rem;
+  color: #3c525e;
+  max-width: 27ch;
+}

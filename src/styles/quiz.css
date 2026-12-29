@@ -1,18 +1,18 @@
 /* ==================================================================
  * AATHEIA style quiz
  * Mobile-first. Scoped to .qz so nothing leaks into the rest of the site.
- * Uses the site's palette tokens (--cream, --paper, --navy, --blue,
- * --mute, --line) and type scale from aatheia.css.
+ * Uses the palette tokens (--cream, --paper, --navy, --blue, --mute, --line)
+ * and type scale from aatheia.css, which follow the Version 2 design.
  * ================================================================== */
 
 .qz {
   --qz-radius: var(--r-md);
   --qz-radius-sm: var(--r-sm);
-  --qz-card: #fffdf8;
+  --qz-card: #ffffff;
   --qz-card-hover: #ffffff;
-  --qz-ring: rgba(11, 22, 38, 0.1);
-  --qz-shadow: 0 1px 2px rgba(11, 22, 38, 0.04), 0 2px 8px -4px rgba(11, 22, 38, 0.08);
-  --qz-shadow-hover: 0 2px 4px rgba(11, 22, 38, 0.05), 0 14px 28px -16px rgba(11, 22, 38, 0.35);
+  --qz-ring: rgba(31, 52, 64, 0.1);
+  --qz-shadow: 0 1px 2px rgba(31, 52, 64, 0.04), 0 2px 8px -4px rgba(31, 52, 64, 0.08);
+  --qz-shadow-hover: 0 2px 4px rgba(31, 52, 64, 0.05), 0 14px 28px -16px rgba(31, 52, 64, 0.35);
   --qz-ease: var(--ease);
   --qz-gutter: 20px;
   --qz-foot-h: 76px;
@@ -52,7 +52,6 @@
   margin-left: auto;
   min-width: 0;
   font-size: var(--text-xs);
-  letter-spacing: 0.08em;
   color: var(--mute);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -119,8 +118,6 @@
   margin: 0 0 12px;
   font-size: var(--text-xs);
   font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--blue-ink);
 }
 
@@ -163,10 +160,9 @@
   margin: 14px 0 0;
   padding: 4px 10px;
   border-radius: 99px;
-  background: rgba(111, 136, 166, 0.14);
+  background: rgba(127, 155, 173, 0.14);
   color: var(--navy);
   font-size: var(--text-xs);
-  letter-spacing: 0.04em;
 }
 
 .qz-status {
@@ -183,7 +179,7 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  border: 1.5px solid rgba(11, 22, 38, 0.35);
+  border: 1.5px solid rgba(31, 52, 64, 0.35);
   background: var(--qz-card);
   color: var(--cream);
   transition: background 0.2s ease, border-color 0.2s ease;
@@ -220,8 +216,6 @@
   color: var(--cream);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -304,7 +298,7 @@
   display: block;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #e9e4d8;
+  background: #dbe4e8;
 }
 
 .qz-pic__media img,
@@ -340,7 +334,7 @@
 }
 
 .qz-missing {
-  background: repeating-linear-gradient(135deg, #ece6da 0 10px, #e5dfd2 10px 20px);
+  background: repeating-linear-gradient(135deg, #e3eaed 0 10px, #d9e2e6 10px 20px);
 }
 
 .qz-pic__label {
@@ -360,9 +354,9 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  background: rgba(255, 253, 248, 0.92);
-  border-color: rgba(11, 22, 38, 0.25);
-  box-shadow: 0 1px 3px rgba(11, 22, 38, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(31, 52, 64, 0.25);
+  box-shadow: 0 1px 3px rgba(31, 52, 64, 0.12);
 }
 
 .qz-pic .qz-mark.is-on {
@@ -431,8 +425,6 @@
   margin: 0 0 12px;
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--mute);
 }
 
@@ -454,7 +446,6 @@
 .qz-field__label {
   font-size: var(--text-sm);
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
 .qz-field__help {
@@ -477,7 +468,7 @@
 
 .qz-input:focus-within {
   border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(111, 136, 166, 0.3);
+  box-shadow: 0 0 0 3px rgba(127, 155, 173, 0.3);
 }
 
 .qz-input input {
@@ -590,7 +581,6 @@
 .qz-region__state {
   color: var(--mute);
   font-size: var(--text-xs);
-  letter-spacing: 0.04em;
 }
 
 .qz-pills {
@@ -625,7 +615,7 @@
   z-index: 2;
   padding: 10px var(--qz-gutter) calc(12px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line);
-  background: rgba(243, 238, 227, 0.94);
+  background: rgba(231, 237, 239, 0.94);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -678,9 +668,7 @@
 .qz-firstlook__eyebrow {
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #b9c7d8;
+  color: #c4d3da;
 }
 
 .qz-firstlook__title {
@@ -708,7 +696,7 @@
 
 .qz-firstlook__note {
   margin: 0;
-  color: #c9d3df;
+  color: #d3dee3;
   font-size: var(--text-sm);
   line-height: 1.55;
 }
@@ -733,9 +721,7 @@
   margin: 12px 0 4px;
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 
 .qz-answers dl {
@@ -757,7 +743,6 @@
 .qz-answers__row dt {
   color: var(--mute);
   font-size: var(--text-xs);
-  letter-spacing: 0.04em;
 }
 
 .qz-answers__row dd {
@@ -783,7 +768,6 @@
   color: var(--navy);
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.04em;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
@@ -793,7 +777,7 @@
 @media (hover: hover) {
   .qz-option:hover,
   .qz-pic:hover {
-    border-color: rgba(11, 22, 38, 0.45);
+    border-color: rgba(31, 52, 64, 0.45);
     box-shadow: var(--qz-shadow-hover);
     transform: translateY(-1px);
   }
@@ -838,8 +822,7 @@
   }
 
   .qz-top__logo {
-    letter-spacing: 0.18em;
-  }
+    }
 
   .qz-top__count-word {
     display: none;
@@ -902,9 +885,7 @@
     padding: 12px var(--qz-gutter) 0;
     list-style: none;
     font-size: var(--text-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--mute);
+        color: var(--mute);
   }
 
   .qz-steps li {
@@ -1063,8 +1044,6 @@
   margin: 0;
   padding: 9px var(--qz-gutter) 0;
   font-size: var(--text-2xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--blue-ink);
 }
 
@@ -1202,8 +1181,6 @@
 
 .qz-ph__num {
   font-size: var(--text-2xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--blue-ink);
 }
 
@@ -1242,7 +1219,7 @@
   background: var(--bl);
   font-size: var(--text-sm);
   line-height: 1.55;
-  color: #2a3a50;
+  color: #304a5a;
 }
 
 .qz-callout svg {
@@ -1251,7 +1228,7 @@
 }
 
 .qz-callout--warn {
-  background: #efe6d3;
+  background: #d6e1e6;
 }
 
 .qz-rcpt {
@@ -1308,9 +1285,7 @@
 
 .qz-rcpt__total span {
   font-size: var(--text-2xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #9fb0c4;
+  color: #b9cad3;
 }
 
 .qz-rcpt__total b {
@@ -1323,7 +1298,7 @@
 
 .qz-rcpt__total small {
   font-size: var(--text-xs);
-  color: #9fb0c4;
+  color: #b9cad3;
 }
 
 .qz-stage__acts {
@@ -1384,8 +1359,6 @@
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
   font-size: var(--text-2xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--blue-ink);
   white-space: nowrap;
 }
@@ -1393,8 +1366,7 @@
 @media (max-width: 420px) {
   .qz-top__phase {
     padding: 3px 8px;
-    letter-spacing: 0.08em;
-  }
+    }
 }
 
 /* Text fields */
@@ -1431,7 +1403,7 @@
 .qz-textfield input:focus {
   outline: none;
   border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(11, 22, 38, 0.08);
+  box-shadow: 0 0 0 3px rgba(31, 52, 64, 0.08);
 }
 
 .qz-textfield input[aria-invalid='true'] {
@@ -1473,7 +1445,6 @@
   border-radius: var(--r-pill);
   background: transparent;
   font-size: var(--text-2xs);
-  letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
   color: var(--mute);
   cursor: pointer;
@@ -1514,14 +1485,13 @@
 .qz-photo__drop {
   align-content: center;
   gap: 10px;
-  border: 1.5px dashed rgba(11, 22, 38, 0.22);
+  border: 1.5px dashed rgba(31, 52, 64, 0.22);
   background: var(--qz-card);
 }
 
 .qz-photo__drop p {
   margin: 0;
   font-size: var(--text-xs);
-  letter-spacing: 0.08em;
   color: var(--mute);
 }
 
@@ -1536,7 +1506,7 @@
 }
 
 .qz-photo__preview {
-  background: #e8e2d5;
+  background: #dbe4e8;
   border: 1px solid var(--line);
 }
 
@@ -1683,7 +1653,7 @@
   top: 4px;
   padding: 1px 6px;
   border-radius: var(--r-pill);
-  background: rgba(250, 247, 240, 0.9);
+  background: rgba(255, 255, 255, 0.9);
   font-size: 0.625rem;
   font-variant-numeric: tabular-nums;
 }

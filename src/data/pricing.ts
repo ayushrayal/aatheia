@@ -1,47 +1,16 @@
 /**
- * The one price shown everywhere on the site. Every customer-facing price
- * (hero, info strip, pricing, FAQ, quiz checkout) reads from here.
+ * The one price shown everywhere on the site: the landing page and the quiz
+ * checkout both read it from here, so they can never disagree.
  *
- * Display only: no payment gateway is connected yet. When one is set up it
- * must charge this same amount in USD, so the displayed and charged prices
- * never differ.
+ * ₹1,499 is the price in the client-approved Version 2 design and the amount
+ * in the Razorpay order contract (149900 paise, see types/index.ts).
+ *
+ * Display only: no payment gateway is connected in this project yet. Change
+ * this together with the amount the gateway charges, and update the meta
+ * description in index.html.
  */
 export const PRICE = {
-  symbol: '$',
-  amount: '16.16',
-  currency: 'USD',
-  /** "$16.16" */
-  label: '$16.16',
-  /** "$16.16 USD" */
-  labelWithCode: '$16.16 USD',
-  /** For screen readers: "16.16 US dollars" */
-  spoken: '16.16 US dollars',
+  currency: 'INR',
+  /** "₹1,499" */
+  label: '₹1,499',
 } as const;
-
-export const PRICING_INLUSIONS = [
-  'Personalised digital PDF',
-  'Eight styling categories',
-  'Practical visual recommendations',
-  'One free revision',
-  '48-hour delivery after payment and complete submission of answers and photos',
-  'No subscription',
-];
-
-export const BEFORE_YOU_START_ITEMS = [
-  {
-    title: 'Your privacy',
-    description:
-      'Photo uploads stay disabled until Aatheia publishes its verified access, storage, retention and deletion policy.',
-  },
-  {
-    title: 'After you buy',
-    description:
-      'One free revision is included. The final refund, cancellation and support policies must be available before checkout.',
-  },
-  {
-    title: 'Who we are',
-    description:
-      'Official business identity and support contacts will be shown here before launch.',
-    hasContactAction: true,
-  },
-];

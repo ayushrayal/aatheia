@@ -1,0 +1,182 @@
+/* ---------- the guide ---------- */
+.lp .guide {
+  background: var(--mist);
+  padding-block: var(--sec);
+  overflow: clip;
+}
+.lp .gl {
+  display: grid;
+  grid-template-columns: minmax(300px, 3.6fr) 8.4fr;
+  gap: 0 clamp(32px, 4.5vw, 84px);
+  align-items: center;
+  min-height: calc(100svh - 68px);
+}
+.lp .guide h2 {
+  font-size: clamp(2.6rem, 4.8vw, 5.2rem);
+}
+.lp .guide .lede {
+  margin-top: 20px;
+}
+.lp .look {
+  min-height: 9.2em;
+  margin-top: clamp(24px, 3.4vw, 52px);
+  border-top: 1px solid #b9c8cf;
+  padding-top: 18px;
+}
+.lp .look h3 {
+  margin-bottom: 8px;
+}
+.lp .look p {
+  max-width: 40ch;
+}
+.lp .pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.lp .pager button {
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 25px;
+  box-shadow: inset 0 0 0 1px var(--soft);
+  transition:
+    background 0.25s,
+    color 0.25s,
+    opacity 0.25s;
+}
+.lp .pager #next {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .lp .pager button:hover {
+    background: #fff;
+  }
+  .lp .pager #next:hover {
+    background: #4d6c83;
+  }
+}
+.lp .pager button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lp .scene {
+  perspective: 2400px;
+}
+.lp .book {
+  position: relative;
+  width: min(100%, calc((100svh - 300px) * 1.4147));
+  margin-inline: auto;
+  aspect-ratio: 2204/1558;
+  transform-style: preserve-3d;
+}
+.lp .shift {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-25%);
+  transition: transform 1.15s cubic-bezier(0.45, 0.03, 0.25, 1);
+  transform-style: preserve-3d;
+}
+.lp .shift.open {
+  transform: none;
+}
+.lp .leaf {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 40px 70px -30px rgba(31, 52, 64, 0.5);
+}
+.lp .leaf.l {
+  left: 0;
+}
+.lp .leaf.r {
+  left: 50%;
+}
+.lp .leaf:empty {
+  visibility: hidden;
+}
+.lp .leaf img,
+.lp .flip img {
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+.lp .leaf.l::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(270deg, rgba(31, 52, 64, 0.16), transparent 10%);
+}
+.lp .open .leaf.r::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(31, 52, 64, 0.16), transparent 10%);
+}
+.lp .flip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  z-index: 3;
+}
+.lp .flip > div {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #fff;
+  overflow: hidden;
+}
+.lp .flip > div:last-child {
+  transform: rotateY(180deg);
+}
+.lp .flip s {
+  position: absolute;
+  inset: 0;
+  background: #1f3440;
+  opacity: 0;
+  pointer-events: none;
+}
+.lp .rail2 {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 34px;
+}
+.lp .rail2 button {
+  width: clamp(34px, 3.6vw, 58px);
+  aspect-ratio: 1102/1558;
+  background: #fff;
+  opacity: 0.55;
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--out);
+  overflow: hidden;
+}
+.lp .rail2 button img {
+  width: 100%;
+  height: 100%;
+}
+.lp .rail2 [aria-current='true'] {
+  opacity: 1;
+  transform: translateY(-6px);
+}
+@media (hover: hover) {
+  .lp .rail2 button:hover {
+    opacity: 1;
+  }
+}
+.lp .reader {
+  display: none;
+}

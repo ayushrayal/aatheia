@@ -1,18 +1,18 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
-/** Shared easing/durations so every animation on the site feels the same. */
+/** Shared easing/durations for the quiz. */
 export const MOTION = {
   ease: 'power2.out',
-  reveal: 0.8,
   quick: 0.32,
-  stagger: 0.08,
 } as const;
 
 export function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export { gsap, ScrollTrigger };
+export { gsap, ScrollTrigger, SplitText };

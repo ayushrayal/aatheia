@@ -1,0 +1,67 @@
+/* ---------- price ---------- */
+.lp .price {
+  padding-top: 0;
+}
+.lp .price .box {
+  background: var(--slate);
+  color: #fff;
+  display: grid;
+  grid-template-columns: 5.6fr 6.4fr;
+  overflow: clip;
+}
+.lp .fan {
+  position: relative;
+  min-height: 640px;
+  perspective: 1600px;
+}
+.lp .fan img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(44%, 280px);
+  height: auto;
+  margin: calc(min(44%, 280px) * -0.707) 0 0 calc(min(44%, 280px) * -0.62);
+  box-shadow: 0 30px 50px -22px rgba(8, 18, 26, 0.75);
+  transform-origin: 50% 118%;
+}
+.lp .ptx {
+  padding: clamp(40px, 5.4vw, 96px) var(--pad) clamp(40px, 5vw, 88px) 0;
+}
+.lp .ptx h2 {
+  font-size: clamp(2rem, 3.3vw, 3.4rem);
+}
+.lp .amount {
+  font-size: clamp(5rem, 11vw, 11.5rem);
+  font-weight: 200;
+  letter-spacing: -0.065em;
+  line-height: 0.92;
+  margin: 18px 0 6px -0.03em;
+}
+.lp .incl {
+  margin: 30px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+}
+.lp .incl li {
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  line-height: 1.36;
+}
+.lp .incl span {
+  display: block;
+  font-size: 0.96rem;
+  opacity: 0.86;
+}
+.lp .price .btn {
+  width: 100%;
+  min-height: 66px;
+  font-size: 1.14rem;
+  border-radius: 33px;
+}
+.lp .price .fine {
+  margin-top: 18px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  max-width: 56ch;
+}

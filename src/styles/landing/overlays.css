@@ -1,0 +1,81 @@
+/* ---------- phone bar and enlarged page ---------- */
+.lp .bar {
+  position: fixed;
+  z-index: 50;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 7px 7px 22px;
+  border-radius: 34px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(15, 30, 40, 0.3);
+  transform: translateY(160%);
+  visibility: hidden;
+  transition:
+    transform 0.45s var(--out),
+    visibility 0.45s;
+}
+.lp .bar.on {
+  transform: none;
+  visibility: visible;
+}
+.lp .bar b {
+  font-weight: 500;
+  font-size: 1.18rem;
+  line-height: 1.1;
+  display: block;
+}
+.lp .bar small {
+  font-size: 0.82rem;
+  color: var(--soft);
+}
+.lp .bar .btn {
+  min-height: 52px;
+  padding: 0 22px;
+}
+.lp.open .bar {
+  visibility: hidden;
+}
+
+.lp dialog {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  width: min(96vw, 980px);
+  max-height: 94svh;
+  background: #fff;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.lp dialog::backdrop {
+  background: rgba(20, 36, 46, 0.84);
+}
+.lp dialog[open] {
+  animation: pop 0.45s var(--out);
+}
+@keyframes pop {
+  from {
+    transform: translateY(30px) scale(0.97);
+    opacity: 0;
+  }
+}
+.lp dialog img {
+  width: 100%;
+  height: auto;
+}
+.lp dialog button {
+  position: sticky;
+  top: 12px;
+  float: right;
+  margin: 12px 12px -60px 0;
+  z-index: 2;
+  background: var(--ink);
+  color: #fff;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 23px;
+}

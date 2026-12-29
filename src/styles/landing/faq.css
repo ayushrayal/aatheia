@@ -1,0 +1,120 @@
+/* ---------- faq ---------- */
+.lp .faq {
+  padding-block: var(--sec);
+}
+.lp .faq .wrap {
+  display: grid;
+  grid-template-columns: 4.6fr 7.4fr;
+  gap: 44px 6vw;
+}
+.lp .faq h2 {
+  font-size: clamp(2.5rem, 4.6vw, 4.8rem);
+}
+.lp .q {
+  border-top: 1px solid var(--line);
+}
+.lp .q:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.lp .q h3 {
+  font-size: inherit;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.lp .q button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  min-height: 76px;
+  padding: 16px 0;
+  font-size: 1.26rem;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  -webkit-tap-highlight-color: transparent;
+}
+.lp .q button i {
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #b9c8cf;
+  transition:
+    background 0.4s,
+    color 0.4s,
+    box-shadow 0.4s;
+}
+.lp .q button i::before,
+.lp .q button i::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 19.25px;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.55s var(--fold);
+}
+.lp .q button i::after {
+  transform: rotate(90deg);
+}
+.lp .q.on button i {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.lp .q.on button i::before {
+  transform: rotate(180deg);
+}
+.lp .q.on button i::after {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .lp .q button:hover i {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+}
+.lp .q button:active i {
+  background: var(--mist);
+}
+.lp .q.on button:active i {
+  background: #4d6c83;
+}
+.lp .q .a {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.55s var(--fold),
+    visibility 0s 0.55s;
+}
+.lp .q .a > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.lp .q .a p {
+  padding: 2px 64px 28px 0;
+  max-width: 66ch;
+  color: #3c525e;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.25s,
+    transform 0.55s var(--fold);
+}
+.lp .q.on .a {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.6s var(--fold),
+    visibility 0s;
+}
+.lp .q.on .a p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s 0.12s,
+    transform 0.6s var(--fold);
+}

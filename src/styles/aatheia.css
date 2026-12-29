@@ -1,189 +1,132 @@
+/* ==================================================================
+ * Shared foundation: page-level rules, the quiz and policy dialogs'
+ * tokens, and the buttons those dialogs use.
+ *
+ * The Version 2 landing page has its own scoped styles in ./landing.
+ * The token names below are unchanged from Version 1 (quiz.css reads them);
+ * their values now follow the Version 2 palette, so "cream" is V2 mist and
+ * "navy" is V2 ink.
+ * ================================================================== */
+
 :root {
-  --cream: #f3eee3;
-  --paper: #faf7f0;
-  --navy: #0b1626;
-  --navy2: #13233a;
-  --blue: #6f88a6;
-  --bl: #dde5ee;
-  --mute: #55657a;
-  --line: #0b162624;
-  --lineD: #ffffff26;
+  --cream: #e7edef;
+  --paper: #ffffff;
+  --navy: #1f3440;
+  --navy2: #304a5a;
+  --blue: #7f9bad;
+  --bl: #d6e1e6;
+  --mute: #4c616c;
+  --line: #c6d3d8;
+  --lineD: #ffffff3d;
   --pad: clamp(20px, 5vw, 64px);
-  /* Small blue text on light backgrounds (AA contrast); --blue stays for
-     display italics and dark sections. */
-  --blue-ink: #4d6686;
+  /* Small blue text on light backgrounds (AA contrast) */
+  --blue-ink: #456277;
+
+  --font-sans: 'Inter Tight', Inter, 'Helvetica Neue', Arial, sans-serif;
 
   /* Radius: chips/small controls · cards/photos · feature panels */
-  --r-sm: 8px;
-  --r-md: 16px;
-  --r-lg: 24px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 14px;
   --r-pill: 99px;
 
   /* Surfaces */
-  --lift: 0 30px 60px -36px rgba(11, 22, 38, 0.45);
-  --shadow-sm: 0 1px 2px rgba(11, 22, 38, 0.04), 0 2px 8px -4px rgba(11, 22, 38, 0.08);
-
-  /* Spacing */
-  --sec: clamp(64px, 10vw, 148px);
-  --gap-card: 16px;
+  --lift: 0 26px 44px -34px rgba(31, 52, 64, 0.55);
+  --shadow-sm: 0 1px 0 rgba(31, 52, 64, 0.06);
 
   /* Buttons */
   --btn-h: 48px;
-  --btn-h-lg: 52px;
+  --btn-h-lg: 56px;
 
   /* Motion */
-  --ease: var(--ease);
+  --ease: cubic-bezier(0.16, 0.84, 0.3, 1);
   --t-fast: 0.2s;
   --t-med: 0.4s;
   --t-slow: 0.7s;
 
-  /* 9-step editorial type scale */
-  --text-2xs: 0.6875rem;                    /* 11px, uppercase labels only */
-  --text-xs: 0.75rem;                       /* 12px */
-  --text-sm: 0.875rem;                      /* 14px */
+  /* type scale */
+  --text-2xs: 0.8125rem;                    /* 13px, labels */
+  --text-xs: 0.8125rem;                     /* 13px */
+  --text-sm: 0.9375rem;                     /* 15px */
   --text-base: 1rem;                        /* 16px */
   --text-md: clamp(1rem, 1.4vw, 1.1875rem); /* 16px–19px */
   --text-lg: clamp(1.125rem, 2vw, 1.5rem);  /* 18px–24px */
   --text-xl: clamp(1.5rem, 3vw, 2.375rem);  /* 24px–38px */
-  --text-2xl: clamp(2.125rem, 5vw, 4.75rem);/* 34px–76px */
-  --text-3xl: clamp(2.75rem, 7.4vw, 7.375rem);/* 44px–118px */
-  --text-display: clamp(3.75rem, 16vw, 14.375rem);
-
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px));
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
   margin: 0;
-  background: var(--cream);
-  color: var(--navy);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  overflow-x: clip;
+}
+
+/* Until the app mounts, show the two halves of the opening curtain. */
+#root:empty {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(90deg, #50657b 50%, #4a6272 50%);
+}
+
+/* ------------------------------------------------------------------
+ * Dialog base (quiz + policies)
+ * ------------------------------------------------------------------ */
+
+.qz,
+.policy-dialog {
+  font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.6;
-  overflow-x: hidden;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px);
-  background: var(--cream);
-  z-index: 90;
+:where(.qz, .policy-dialog) *,
+:where(.qz, .policy-dialog) *::before,
+:where(.qz, .policy-dialog) *::after,
+:where(.qz, .policy-backdrop, .policy-dialog) {
+  box-sizing: border-box;
 }
 
-img {
+:where(.qz, .policy-dialog) img {
   display: block;
   max-width: 100%;
 }
 
-a {
+:where(.qz, .policy-dialog) a {
   color: inherit;
   text-decoration: none;
 }
 
-button {
+:where(.qz, .policy-dialog) button {
   font: inherit;
   color: inherit;
 }
 
-:focus-visible {
-  outline: 2px solid var(--blue);
+:where(.qz, .policy-dialog) :focus-visible {
+  outline: 2px solid var(--blue-ink);
   outline-offset: 3px;
 }
 
-.dk :focus-visible {
-  outline-color: var(--cream);
+.qz .logo {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 
-.w {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 var(--pad);
-}
+/* Buttons: primary pill, outlined pill, round icon button, text link */
 
-.eb {
-  font-size: var(--text-xs);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--blue-ink);
-  margin-bottom: 16px;
-}
-
-.h {
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
-  margin: 0;
-  overflow-wrap: break-word;
-  text-wrap: balance;
-}
-
-.h1 {
-  font-size: var(--text-3xl);
-}
-
-.h2 {
-  font-size: var(--text-2xl);
-}
-
-.h em {
-  font-style: italic;
-  color: var(--blue);
-}
-
-.lead {
-  color: var(--mute);
-  font-size: var(--text-md);
-  max-width: 540px;
-  text-wrap: pretty;
-}
-
-.dk {
-  background: var(--navy);
-  color: var(--cream);
-}
-
-.dk .eb {
-  color: var(--blue);
-}
-
-.bt .h em {
-  color: #5d7696;
-}
-
-.dk .lead {
-  color: #b4c1d2;
-}
-
-.bt {
-  background: var(--bl);
-}
-
-/* ------------------------------------------------------------------
- * Shared button & tab system (5 primitives)
- * 1. .btn (primary pill, with .dk inversion)
- * 2. .btn--outline (outlined pill)
- * 3. .btn-icon (circular icon button)
- * 4. .btn-link (inline & footer text-link button)
- * 5. .tab-btn (underline tab button)
- * ------------------------------------------------------------------ */
-
-.btn {
+:where(.qz, .policy-dialog) .btn {
   display: inline-flex;
   gap: 10px;
   align-items: center;
@@ -193,57 +136,42 @@ button {
   border-radius: 99px;
   padding: 13px 26px;
   min-height: var(--btn-h);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  letter-spacing: 0.05em;
+  font-weight: 500;
+  font-size: var(--text-base);
   border: 1px solid transparent;
   cursor: pointer;
   transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease,
     box-shadow 0.3s var(--ease);
 }
 
-.btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  background: #1c3250;
-  box-shadow: 0 14px 28px -18px rgba(11, 22, 38, 0.6);
+@media (hover: hover) {
+  :where(.qz, .policy-dialog) .btn:hover:not(:disabled) {
+    background: #4d6c83;
+  }
 }
 
-.btn:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
+:where(.qz, .policy-dialog) .btn:active:not(:disabled) {
+  transform: scale(0.97);
   transition-duration: 0.08s;
 }
 
-.dk .btn {
-  background: var(--cream);
-  color: var(--navy);
-}
-
-.dk .btn:hover:not(:disabled) {
-  background: #fff;
-}
-
-.btn.btn--outline,
-.dk .btn.btn--outline {
+:where(.qz, .policy-dialog) .btn.btn--outline {
   background: none;
   color: inherit;
   border-color: currentColor;
 }
 
-.btn.btn--outline:hover:not(:disabled) {
-  background: rgba(11, 22, 38, 0.06);
+:where(.qz, .policy-dialog) .btn.btn--outline:hover:not(:disabled) {
+  background: rgba(31, 52, 64, 0.06);
 }
 
-.dk .btn.btn--outline:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.btn[disabled] {
+:where(.qz, .policy-dialog) .btn[disabled] {
   opacity: 0.4;
   cursor: not-allowed;
   transform: none;
 }
 
-.btn-icon {
+:where(.qz, .policy-dialog) .btn-icon {
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -257,18 +185,18 @@ button {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.btn-icon:hover:not(:disabled) {
+:where(.qz, .policy-dialog) .btn-icon:hover:not(:disabled) {
   background: var(--navy);
   color: var(--cream);
   border-color: var(--navy);
 }
 
-.btn-icon:disabled {
+:where(.qz, .policy-dialog) .btn-icon:disabled {
   opacity: 0.3;
   cursor: not-allowed;
 }
 
-.btn-link {
+:where(.qz, .policy-dialog) .btn-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -277,288 +205,24 @@ button {
   border-bottom: 1px solid currentColor;
   padding: 4px 0;
   font-size: var(--text-sm);
-  letter-spacing: 0.04em;
   color: inherit;
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
 
-.btn-link--plain {
+:where(.qz, .policy-dialog) .btn-link--plain {
   border-bottom-color: transparent;
 }
 
-.btn-link:hover {
+:where(.qz, .policy-dialog) .btn-link:hover {
   opacity: 0.78;
-}
-
-.tab-btn {
-  background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  padding: 12px 18px;
-  cursor: pointer;
-  color: var(--mute);
-  text-align: left;
-  white-space: nowrap;
-  font-size: var(--text-sm);
-  letter-spacing: 0.06em;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.tab-btn.on {
-  color: var(--navy);
-  border-color: var(--navy);
-}
-
-.dk .tab-btn {
-  color: #b4c1d2;
-}
-
-.dk .tab-btn.on {
-  color: var(--cream);
-  border-color: var(--cream);
-}
-
-.ln {
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
-  font-size: var(--text-sm);
-  letter-spacing: 0.04em;
-  transition: opacity 0.2s ease;
-}
-
-.ln:hover {
-  opacity: 0.78;
-}
-
-section {
-  padding: var(--sec) 0;
-}
-
-.small {
-  font-size: var(--text-sm);
-  color: var(--mute);
-}
-
-.dk .small {
-  color: #9fb0c4;
-}
-
-.rv {
-  opacity: 1;
-}
-
-/* Hidden until GSAP reveals it (see hooks/useRevealOnScroll.ts) */
-.js .rv {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .js .rv {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* Header, hero, benefits strip, "See the difference" and "What's inside"
- * live in home-top.css. */
-
-/* Visual direction */
-.visual-editorial {
-  padding: clamp(64px, 9vw, 130px) 0;
-  background: #f7f5f0;
-}
-
-.visual-editorial .lead {
-  max-width: 650px;
-  margin: 22px 0 44px;
-}
-
-.vd-title strong {
-  font-weight: 600;
-}
-
-.vd-word {
-  display: inline-block;
-}
-
-/* "A closer look": one editorial card per slide */
-.visual-editorial .sc--look {
-  margin-top: clamp(28px, 4vw, 48px);
-}
-
-.sc--look .sc__slide--custom {
-  background: var(--paper, #fff);
-  border: 1px solid var(--line);
-}
-
-.look-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-}
-
-/* A square frame keeps every card the same size; the whole photo is shown
-   inside it (portrait and landscape alike), never cropped or stretched. */
-.look-card__media {
-  aspect-ratio: 1 / 1;
-  max-height: min(560px, 68vh);
-  width: 100%;
-  background: #ece8df;
-}
-
-.sc--look .look-card__media img {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: contain;
-}
-
-.look-card__body {
-  padding: clamp(24px, 4vw, 56px);
-}
-
-.look-card__body h3 {
-  margin: 0 0 12px;
-  font-size: clamp(1.375rem, 2.4vw, 2rem);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--navy);
-}
-
-.look-card__body p {
-  margin: 0;
-  max-width: 34ch;
-  font-size: var(--text-base);
-  line-height: 1.6;
-  color: var(--mute);
-}
-
-@media (max-width: 760px) {
-  .look-card {
-    grid-template-columns: 1fr;
-    align-items: stretch;
-  }
-
-  .look-card__body {
-    padding: 18px 18px 22px;
-  }
-
-  .look-card__body h3 {
-    font-size: 1.25rem;
-    margin-bottom: 8px;
-  }
-
-  .look-card__body p {
-    font-size: var(--text-sm);
-  }
-}
-
-/* Reviews, sample guide, process and personalisation live in home-bottom.css. */
-
-/* Quiz intro section */
-.qs .w {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(30px, 6vw, 100px);
-  align-items: center;
-}
-
-.col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.col img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: 50% 15%;
-}
-
-.col img:nth-child(2) {
-  margin-top: 44px;
-}
-
-.qf3 {
-  display: flex;
-  gap: 10px 28px;
-  flex-wrap: wrap;
-  margin: 26px 0 30px;
-  font-size: var(--text-sm);
-}
-
-.qf3 span b {
-  font-size: var(--text-lg);
-  font-weight: 300;
-  display: block;
-  line-height: 1.1;
-}
-
-.pv {
-  margin-top: 28px;
-  font-size: var(--text-sm);
-  color: var(--mute);
-  border-top: 1px solid #0b162630;
-  padding-top: 14px;
-}
-
-@media (max-width: 860px) {
-  .qs .w {
-    grid-template-columns: 1fr;
-  }
-  .col {
-    order: -1;
-  }
-}
-
-/* Pricing, before you start, FAQ, final CTA and footer live in home-bottom.css. */
-
-.mob {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-  background: #f3eee3f2;
-  border-top: 1px solid var(--line);
-  z-index: 60;
-  display: none;
-  transform: translateY(110%);
-  transition: transform 0.35s ease;
-}
-
-.mob.on {
-  transform: none;
-}
-
-.mob .btn {
-  width: 100%;
-}
-
-@media (max-width: 900px) {
-  .mob {
-    display: block;
-  }
 }
 
 /* Policy Modal */
 .policy-backdrop {
   position: fixed;
   inset: 0;
-  background: #0b1626b8;
-  backdrop-filter: blur(3px);
+  background: rgba(20, 36, 46, 0.84);
   z-index: 110;
   display: grid;
   place-items: center;
@@ -577,7 +241,7 @@ section {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 24px 60px rgba(8, 19, 33, 0.35);
+  box-shadow: 0 24px 60px rgba(15, 30, 40, 0.35);
 }
 
 .policy-head {
@@ -640,6 +304,180 @@ section {
   }
 }
 
+.policy-dialog {
+  max-height: min(86dvh, 900px);
+}
+
+/* Header, tabs and footer keep their size; only the text area scrolls. */
+.policy-head,
+.policy-tabs,
+.policy-foot {
+  flex: none;
+}
+
+.policy-head {
+  gap: 16px;
+}
+
+.policy-head h3 {
+  min-width: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.policy-head .btn-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.policy-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+}
+
+.policy-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.policy-tabs button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: none;
+  font-size: var(--text-xs);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--mute);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.policy-tabs button:hover {
+  color: var(--navy);
+}
+
+.policy-tabs button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.policy-tabs button.is-on {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.policy-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.policy-body:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -4px;
+}
+
+/* Desktop: scrolling stays (wheel, trackpad, keyboard); the bar is hidden. */
+@media (min-width: 761px) {
+  .policy-body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .policy-body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+  }
+}
+
+.policy-body {
+  max-width: 68ch;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: #3c525e;
+  animation: policy-fade-in 0.3s ease;
+}
+
+.policy-body h4 {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.policy-body h4:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.policy-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+  .policy-backdrop {
+    padding: 0;
+    align-items: end;
+  }
+
+  /* Bottom sheet: a steady height so switching tabs never makes it jump */
+  .policy-dialog {
+    height: 92vh;
+    height: 92dvh;
+    max-height: none;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+
+  .policy-head {
+    min-height: 68px;
+    padding: 14px 12px 12px 20px;
+  }
+
+  .policy-head h3 {
+    font-size: var(--text-lg);
+  }
+
+  .policy-tabs {
+    padding: 10px 20px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent);
+  }
+
+  .policy-foot {
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .policy-body {
+    font-size: var(--text-sm);
+  }
+
+  .policy-foot .btn {
+    width: 100%;
+  }
+}
+
+@keyframes policy-fade-in {
+  from {
+    opacity: 0;
+  }
+}
 
 /* Shown for the instant the quiz code is still arriving */
 .qz-loading {
@@ -647,4 +485,12 @@ section {
   inset: 0;
   z-index: 100;
   background: var(--cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.qz, .policy-dialog, .policy-backdrop),
+  :is(.qz, .policy-dialog) * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,0 +1,72 @@
+/* ---------- the empty wall ---------- */
+.lp .lastwrap {
+  height: 210svh;
+  background: #5d7289;
+  position: relative;
+}
+.lp .last {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  color: #fff;
+}
+.lp .last .shade {
+  background:
+    linear-gradient(transparent 45%, rgba(31, 52, 64, 0.62)),
+    linear-gradient(90deg, rgba(31, 52, 64, 0.5), transparent 60%);
+}
+.lp .last .wrap {
+  z-index: 3;
+  position: absolute;
+  inset: auto 0 clamp(96px, 12vh, 130px);
+}
+.lp .last h2 {
+  font-size: clamp(3.4rem, 10vw, 11rem);
+  max-width: 8ch;
+}
+.lp .last .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  align-items: center;
+  margin-top: 32px;
+}
+.lp footer {
+  background: var(--ink);
+  color: #dde7eb;
+  overflow: hidden;
+  padding-top: 44px;
+  position: relative;
+  z-index: 1;
+}
+.lp footer .lk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  font-size: 0.98rem;
+}
+.lp footer .lk :is(a, button) {
+  text-decoration: none;
+  padding: 8px 0;
+}
+.lp footer .lk :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.lp footer .fp {
+  font-size: 0.9rem;
+  color: #b4c5cc;
+  max-width: 88ch;
+  margin-top: 20px;
+}
+.lp .mark {
+  font-size: 27.4vw;
+  font-weight: 300;
+  letter-spacing: -0.07em;
+  line-height: 0.74;
+  margin: 0.16em 0 -0.03em -0.04em;
+  color: #36505e;
+  user-select: none;
+}

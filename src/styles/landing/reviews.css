@@ -1,0 +1,180 @@
+/* ---------- words ---------- */
+.lp .words {
+  background: var(--mist);
+  margin-top: var(--sec);
+  padding-block: var(--sec);
+  overflow-x: clip;
+}
+.lp .rhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+}
+.lp .rhead .lede {
+  margin-top: 20px;
+}
+.lp .words .wrap {
+  position: relative;
+}
+.lp .rctl {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  right: var(--pad);
+  bottom: 0;
+}
+.lp .rctl button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px #9fb2bb;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s,
+    transform 0.2s;
+}
+.lp .rctl button:active {
+  transform: scale(0.95);
+}
+@media (hover: hover) {
+  .lp .rctl button:hover {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: none;
+  }
+}
+.lp .rctl svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lp .rctl .pl {
+  display: none;
+}
+.lp .off .rctl .pl {
+  display: block;
+}
+.lp .off .rctl .ps {
+  display: none;
+}
+.lp .rview {
+  margin-top: clamp(36px, 4.4vw, 68px);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lp .rview.drag {
+  cursor: grabbing;
+}
+.lp .rlist {
+  display: flex;
+  gap: var(--rg, 24px);
+  will-change: transform;
+}
+.lp .rcard {
+  flex: 0 0 calc((100% - var(--rg, 24px) * 2) / 3);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  padding: clamp(26px, 2.3vw, 38px);
+  min-height: clamp(310px, 23vw, 370px);
+  box-shadow:
+    0 1px 0 rgba(31, 52, 64, 0.06),
+    0 26px 44px -34px rgba(31, 52, 64, 0.55);
+  opacity: 0.42;
+  transition: opacity 0.7s;
+}
+.lp .rcard.in {
+  opacity: 1;
+}
+.lp .jump .rcard {
+  transition: none;
+}
+.lp .rcard::before {
+  content: '\201C';
+  font: italic 400 4.6rem/0.8 var(--ask);
+  height: 0.52em;
+  color: #7f9bad;
+}
+.lp .rcard blockquote {
+  font: italic 360 clamp(1.32rem, 1.55vw, 1.6rem)/1.34 var(--ask);
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.lp .rcard figcaption {
+  margin-top: auto;
+  padding-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.3;
+}
+.lp .rcard figcaption i {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--slate);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 1.05rem;
+}
+.lp .rcard b {
+  display: block;
+  font-weight: 500;
+}
+.lp .rcard small {
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+.lp .rfoot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 52px;
+  margin-top: 28px;
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.lp .rfoot i {
+  width: 150px;
+  height: 2px;
+  background: #bccbd2;
+  overflow: hidden;
+}
+.lp .rfoot i b {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+@media (max-width: 1099px) {
+  .lp .rcard {
+    flex-basis: calc((100% - var(--rg, 24px)) / 2);
+  }
+}
+
+@media (max-width: 699px) {
+  .lp .rcard {
+    flex-basis: 88%;
+    min-height: 348px;
+    padding: 26px 24px;
+  }
+  .lp .rcard blockquote {
+    font-size: 1.36rem;
+  }
+}

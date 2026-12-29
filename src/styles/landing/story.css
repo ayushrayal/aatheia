@@ -1,0 +1,324 @@
+/* ---------- opening: hero becomes the slow story ---------- */
+.lp .stagewrap {
+  position: relative;
+  height: 610svh;
+  background: #5d7289;
+}
+.lp .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  color: #fff;
+}
+.lp .panel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.lp .panel .w {
+  position: absolute;
+  inset: 0;
+  background: var(--w);
+  opacity: 0;
+}
+.lp .panel .w:first-child {
+  opacity: 1;
+}
+.lp .hold {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.lp .body {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+.lp .lay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(100% * (1 + var(--f, 0.2)));
+  overflow: hidden;
+}
+.lp .lay.mv {
+  -webkit-mask: linear-gradient(#000 calc(100% / (1 + var(--f, 0.2))), transparent);
+  mask: linear-gradient(#000 calc(100% / (1 + var(--f, 0.2))), transparent);
+}
+.lp .body img,
+.lp .body video,
+.lp .body canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.lp .lay > * {
+  height: calc(100% / (1 + var(--f, 0.2))) !important;
+}
+.lp .lay.mv,
+.lp .lay.mv > * {
+  will-change: transform;
+}
+.lp .body img,
+.lp .body video {
+  -webkit-mask:
+    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(transparent, #000 2.2%);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(transparent, #000 2.2%);
+  mask-composite: intersect;
+}
+.lp .shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.lp .shade.a {
+  background: linear-gradient(
+    rgba(31, 52, 64, 0.66),
+    rgba(31, 52, 64, 0.3) 34%,
+    transparent 56%,
+    transparent 80%,
+    rgba(31, 52, 64, 0.5)
+  );
+}
+.lp .shade.b {
+  opacity: 0;
+  background:
+    linear-gradient(transparent 78%, rgba(31, 52, 64, 0.72)),
+    linear-gradient(90deg, rgba(31, 52, 64, 0.7), rgba(31, 52, 64, 0.36) 30%, transparent 50%);
+}
+.lp .hero-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  padding-top: clamp(92px, 12vh, 136px);
+  pointer-events: none;
+}
+.lp .hero-copy :is(a, button) {
+  pointer-events: auto;
+}
+.lp .hero-copy h1 {
+  display: contents;
+}
+.lp .hero-copy h1 span {
+  font-size: var(--h1);
+  padding-inline: var(--pad) 8px;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.lp .hero-copy h1 span + span,
+.lp .act {
+  padding-left: clamp(20px, 3vw, 48px);
+}
+.lp .hero-copy h1 i {
+  display: block;
+  font-style: normal;
+}
+.lp .sub {
+  padding: 20px 24px 0 var(--pad);
+  max-width: calc(var(--pad) + 40ch);
+  font-size: 1.13rem;
+  line-height: 1.42;
+}
+.lp .act {
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+.lp .act small {
+  font-size: 1rem;
+}
+.lp .hfoot {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+}
+.lp .hfoot button {
+  padding: 8px 0;
+  margin: -8px 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.lp .card {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  perspective: 1400px;
+  will-change: transform;
+}
+.lp .card .pg {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: 0 50%;
+  box-shadow: 0 26px 60px -20px rgba(15, 30, 40, 0.65);
+  cursor: zoom-in;
+  backface-visibility: hidden;
+}
+.lp .card .pg img {
+  width: 100%;
+  height: 100%;
+}
+.lp .wire {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  visibility: hidden;
+}
+.lp .wire i {
+  position: absolute;
+  left: 0;
+  top: -0.65px;
+  width: 100px;
+  height: 1.3px;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(31, 52, 64, 0.42);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+.lp .wire b {
+  position: absolute;
+  left: -4.5px;
+  top: -4.5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(31, 52, 64, 0.18),
+    0 1px 6px rgba(31, 52, 64, 0.5);
+  will-change: transform;
+}
+.lp .say {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  bottom: clamp(112px, 17svh, 190px);
+  width: min(31vw, 500px);
+}
+.lp .say > div,
+.lp .cap > div {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.lp .say > .on,
+.lp .cap > .on {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0.12s;
+}
+.lp .say h2 {
+  font-size: clamp(2.5rem, 4.7vw, 5rem);
+  transform: translateY(0.35em);
+  transition: transform 0.8s var(--out);
+}
+.lp .say p {
+  margin-top: 18px;
+  font-size: 1.14rem;
+  max-width: 35ch;
+  transform: translateY(16px);
+  transition: transform 0.8s var(--out) 0.05s;
+}
+.lp .say .on h2,
+.lp .say .on p {
+  transform: none;
+}
+.lp .say .btn {
+  margin-top: 26px;
+}
+.lp .cap {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  right: var(--pad);
+}
+.lp .cap > div {
+  top: 0;
+  bottom: auto;
+  font-size: 0.98rem;
+  line-height: 1.42;
+}
+.lp .cap b {
+  display: block;
+  font-weight: 500;
+}
+.lp .cap small {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.87rem;
+  opacity: 0.88;
+}
+.lp .steps {
+  position: absolute;
+  z-index: 5;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 24px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+}
+.lp .steps button {
+  position: relative;
+  width: 100%;
+  padding: 14px 0 6px;
+  font-size: 0.96rem;
+  opacity: 0.8;
+}
+.lp .steps button::before,
+.lp .steps button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.32;
+}
+.lp .steps button::after {
+  opacity: 1;
+  transform: scaleX(var(--f, 0));
+  transform-origin: 0 0;
+}
+.lp .steps [aria-current='true'] {
+  opacity: 1;
+}
+.lp .sheet {
+  display: none;
+}
