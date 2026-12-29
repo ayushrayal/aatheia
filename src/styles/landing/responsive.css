@@ -327,6 +327,15 @@
   .lp .p-acc .vis {
     margin-inline: -22px;
   }
+  /* Edge to edge: the desktop width limit would leave a gap on the right. */
+  .lp[data-who='him'] .p-acc .vis {
+    width: auto;
+  }
+  .lp[data-who='him'] .p-acc .crop {
+    --y0: 0.195 !important;
+    --y1: 0.565 !important;
+    aspect-ratio: 1.667 !important;
+  }
   .lp .p-hair .cols,
   .lp .p-acc .cols {
     grid-template-columns: 1fr;
@@ -337,6 +346,12 @@
   .lp .p-hair .cols span,
   .lp .p-acc .cols span {
     max-width: none;
+  }
+  .lp .p-acc .cols {
+    gap: 6px;
+  }
+  .lp .p-acc .cols span {
+    font-size: 0.9rem;
   }
   .lp .p-hair .cols li:nth-child(3) {
     display: none;
@@ -479,19 +494,40 @@
     flex: none;
   }
 
+  /* The whole brow page, uncropped; the page is white, so spare width is too. */
   .lp .eye {
     top: 0;
-    height: calc(86vw / 1.95 - 1px);
+    height: min(calc(86vw * 925 / 840), 372px);
+    background: #fff;
+  }
+  .lp .eye .crop {
+    --x0: 0;
+    --x1: 1;
+    --y0: 0;
+    --y1: 1;
+    position: relative;
+    top: 0;
+    width: auto;
+    height: 100%;
+    margin-inline: auto;
+    aspect-ratio: 840 / 925;
+    transform: none;
   }
   .lp .p-brow .in {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: stretch;
-    gap: 26px;
+    gap: 14px;
+  }
+  .lp .p-brow .nm {
+    margin-bottom: 4px;
   }
   .lp .bn div {
     grid-template-columns: 4.4em 1fr;
+    padding: 7px 0;
+    font-size: 0.95rem;
+    line-height: 1.34;
   }
   .lp .p-skin::after {
     background: linear-gradient(transparent 40%, rgba(31, 42, 46, 0.86) 78%);
@@ -512,21 +548,32 @@
   .lp .frs {
     grid-template-columns: 1fr;
   }
+  .lp .p-frag .ask {
+    font-size: clamp(1.75rem, 7.4vw, 2.3rem);
+  }
   .lp .frs li {
-    padding: 10px 0 11px;
+    padding: 11px 0 12px;
+    border-top-color: rgba(255, 255, 255, 0.22);
+  }
+  .lp .frs li:first-child {
+    border-top: 0;
   }
   .lp .frs li h3 {
     margin: 1px 0 3px;
-    font-size: 1.32rem;
+    font-size: 1.12rem;
+    letter-spacing: -0.015em;
   }
   .lp .frs small {
-    font-size: 0.93rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #c9b9a9;
   }
   .lp .frs p {
-    font-size: 0.95rem;
-    line-height: 1.38;
+    font-size: 0.88rem;
+    line-height: 1.42;
     margin: 0;
     max-width: none;
+    color: #d6cac0;
   }
   .lp .p-frag .in > div > p,
   .lp .p-frag .src {
@@ -556,6 +603,24 @@
   .lp .shots .bd {
     width: 132px;
   }
+  /* The row moves by itself (marqueeEngine.ts); a finger can still drag it. */
+  .lp .reel[data-auto] {
+    margin-inline: calc(var(--pad) * -1);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .lp .reel[data-auto] .shots {
+    width: max-content;
+    margin-inline: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    will-change: transform;
+  }
+  .lp .reel[data-auto] .shots .again {
+    display: block;
+  }
   .lp .path {
     grid-template-columns: 1fr;
     border-left: 2px solid var(--line);
@@ -573,6 +638,10 @@
   }
   .lp .path li {
     padding: 0 0 0 24px;
+    transition: opacity 0.5s;
+  }
+  .lp .path li.todo {
+    opacity: 0.38;
   }
   .lp .path p {
     max-width: 36ch;
@@ -593,6 +662,9 @@
   .lp .rctl button {
     width: 48px;
     height: 48px;
+  }
+  .lp .last .shade {
+    background: linear-gradient(transparent 34%, rgba(31, 52, 64, 0.5) 58%, rgba(31, 52, 64, 0.88));
   }
   .lp .fan {
     min-height: 460px;
@@ -686,5 +758,39 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
     animation: none !important;
+  }
+}
+
+/* Tablets: the accessories picture beside its notes; stacked, it would not fit the card. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .lp[data-who='him'] .p-acc .vis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .lp[data-who='him'] .p-acc .cols {
+    margin-top: 0;
+  }
+}
+
+/* Small phones: keep the haircut notes inside the card. */
+@media (max-width: 389px) {
+  .lp .p-hair .ask {
+    font-size: 1.75rem;
+  }
+  .lp .p-hair .in {
+    gap: 10px;
+  }
+  .lp .p-hair .in > div > p:not(.src) {
+    font-size: 0.93rem;
+    line-height: 1.36;
+  }
+  .lp .p-hair .cols {
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .lp .p-hair .cols span {
+    font-size: 0.85rem;
+    line-height: 1.32;
   }
 }

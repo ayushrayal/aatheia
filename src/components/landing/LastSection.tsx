@@ -8,7 +8,7 @@ import { ScrollTrigger, gsap } from '../../lib/motion';
 import { useLanding } from './LandingContext';
 import { StartButton } from './shared';
 
-/** The person steps out of the picture and the wall is left for the visitor. */
+/** Desktop: the person steps out of the picture and the wall is left for the visitor. */
 export function LastSection() {
   const { who, calm } = useLanding();
   const person = PEOPLE[who];
@@ -30,7 +30,8 @@ export function LastSection() {
     };
     const draw = (v: number) => {
       progress.current = v;
-      if (bodyRef.current) bodyRef.current.style.opacity = String(1 - clamp((v - 0.12) / 0.5));
+      // Phones keep the person in the picture; there the words sit below the face.
+      if (bodyRef.current) bodyRef.current.style.opacity = isWide() ? String(1 - clamp((v - 0.12) / 0.5)) : '1';
       gsap.set(copyRef.current, {
         autoAlpha: clamp((v - 0.42) / 0.22),
         y: 46 * (1 - ease(clamp((v - 0.42) / 0.3))),

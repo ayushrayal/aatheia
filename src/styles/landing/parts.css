@@ -197,12 +197,21 @@
   overflow: hidden;
   height: min(31.7vw, 100% - 68px - 57px - 262px);
 }
+.lp .eye img {
+  cursor: zoom-in;
+}
 .lp .eye .crop {
   position: absolute;
   left: 0;
   right: 0;
   top: 50%;
   transform: translateY(-50%);
+  /* The part of the brow page shown on desktop. */
+  --x0: 0.075;
+  --x1: 0.92;
+  --y0: 0.277;
+  --y1: 0.67;
+  aspect-ratio: 1.95;
 }
 .lp .p-brow .in {
   top: auto !important;

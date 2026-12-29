@@ -13,7 +13,6 @@ export function ReviewsSection() {
   const rootRef = useRef<HTMLElement>(null);
   const engineRef = useRef<ReviewsEngine | null>(null);
   const covered = useRef(isCovered);
-  const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(calm);
 
   useLayoutEffect(() => {
@@ -21,7 +20,6 @@ export function ReviewsSection() {
     const engine = createReviewsEngine(rootRef.current, REVIEWS.length, {
       calm,
       isBlocked: () => covered.current,
-      onCurrent: setCurrent,
     });
     engineRef.current = engine;
     return () => {
@@ -65,13 +63,11 @@ export function ReviewsSection() {
         >
           <div className="rlist">
             {COPIES.flatMap((copy) =>
-              REVIEWS.map((review, i) => (
+              REVIEWS.map((review) => (
                 <figure
                   key={`${copy}-${review.name}`}
                   className="rcard"
-                  {...(copy === 1
-                    ? { 'aria-label': `${i + 1} of ${REVIEWS.length}` }
-                    : { 'aria-hidden': true })}
+                  aria-hidden={copy === 1 ? undefined : true}
                 >
                   <blockquote>{review.quote}</blockquote>
                   <figcaption>
@@ -87,9 +83,6 @@ export function ReviewsSection() {
           </div>
         </div>
         <div className="rfoot">
-          <span>
-            {current + 1} of {REVIEWS.length}
-          </span>
           <i aria-hidden="true" hidden={calm}>
             <b />
           </i>

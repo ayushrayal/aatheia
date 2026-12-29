@@ -102,14 +102,6 @@ export const HAIRCUTS: Record<Who, { book: GuideBookId; crop: StyleVars; cuts: H
 
 /* --------------------------------- Brows ------------------------------- */
 
-export const BROW_CROP: StyleVars = {
-  '--x0': 0.075,
-  '--x1': 0.92,
-  '--y0': 0.277,
-  '--y1': 0.67,
-  aspectRatio: '1.95',
-};
-
 export const BROW_NOTES: Note[] = [
   note('Keep', 'Keep the natural shape and tapered tails.'),
   note('Check', 'A few isolated strays, checked with a professional.'),

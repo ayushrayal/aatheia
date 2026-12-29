@@ -167,7 +167,7 @@ export interface PhotoUploadUrlResponse {
 export interface RazorpayOrderRequest {
   submissionId: string;
   currency: 'INR';
-  amountPaise: 149900;
+  amountPaise: 199900;
 }
 
 export interface RazorpayOrderResponse {

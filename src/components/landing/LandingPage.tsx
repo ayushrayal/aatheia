@@ -101,12 +101,25 @@ export function LandingPage({ onOpenQuiz, onOpenPolicy, isDialogOpen }: LandingP
     track('switch_view', { shown_for: who });
   }, [who, refreshChrome]);
 
-  // Late images and fonts can move sections; measure again once all is in.
+  // Every section below moves when the page changes height: late images and
+  // fonts, or a phone browser (in-app browsers above all) resizing its window.
+  // Measure again, or the scroll animations would run too early or too late.
   useEffect(() => {
-    if (document.readyState === 'complete') return;
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener('load', refresh);
-    return () => window.removeEventListener('load', refresh);
+    const root = rootRef.current;
+    if (!root) return;
+    let height = root.offsetHeight;
+    let timer = 0;
+    const observer = new ResizeObserver(() => {
+      if (Math.abs(root.offsetHeight - height) < 2) return;
+      height = root.offsetHeight;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    });
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   const context = useMemo<LandingContextValue>(() => {

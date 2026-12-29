@@ -49,19 +49,19 @@ The service is intended for adults aged 18 or over. If a child’s information h
   Refunds: {
     key: 'Refunds',
     title: 'Refunds, cancellation & revisions',
-    content: `Updated 26 October 2026
+    content: `Updated 22 December 2026
 
 Cancellation and refunds
-For a paid order, you may request cancellation before submitting your required questionnaire and photos and before work begins. Duplicate charges, failed orders for which payment was taken, and orders we cannot fulfill are eligible for a full refund. If we miss the promised delivery period, you may choose to keep waiting or request cancellation and a full refund. Contact support@aatheia.com with your order reference and concern.
+For a paid order, you may request cancellation before submitting your required questionnaire and photos and before work begins. This cancellation timing does not limit your ability to request a refund. Duplicate charges, failed orders for which payment was taken, and orders we cannot fulfill are eligible for a full refund. If we miss the promised delivery period, you may choose to keep waiting or request cancellation and a full refund. Contact support@aatheia.com to request a refund. Include your order reference if available; no reason is required.
 
 When work has begun
-A report is personalized to your original inputs. Once complete inputs have been submitted and work has begun, a change of mind alone is not grounds for a refund. This does not limit remedies for a report that is materially deficient, not as described or otherwise subject to applicable consumer rights. If there is a problem, tell us so we can review it and discuss correction or an appropriate refund. Your statutory rights are not replaced by the free revision.
+A report is personalized to your original inputs. Refunds are granted on request without questions or conditions. This does not limit remedies for a report that is materially deficient, not as described or otherwise subject to applicable consumer rights. If you would prefer a correction, tell us so we can review and discuss it. A correction or revision is not required to obtain a refund. Your statutory rights are not replaced by the free revision.
 
 One free revision
 Each report includes one free revision based on your original questionnaire and photos. Tell us which recommendations you would like reconsidered and why they do not fit your preferences. It is not an unlimited revision service or a separate report for another person. We will confirm the scope and timing of your request.
 
 How to request help
-Email support@aatheia.com. Include your order reference if you have one, the email used for the order and a short description. A support specialist will reply within 24 hours. Refund decisions and processing time depend on the issue and the payment provider; we will communicate the next steps. Do not send card numbers or bank passwords. There are no cancellation fees. Nothing on this page restricts non-excludable consumer rights.`,
+Email support@aatheia.com. If available, include your order reference or the email used for the order to help us identify the payment. For other support requests, a short description helps; no reason is required for a refund. A support specialist will reply within 24 hours. Refund processing times depend on the payment provider; we will communicate the next steps. Do not send card numbers or bank passwords. There are no cancellation fees. Nothing on this page restricts non-excludable consumer rights.`,
   },
   Terms: {
     key: 'Terms',

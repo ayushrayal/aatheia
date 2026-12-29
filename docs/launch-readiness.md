@@ -1,6 +1,6 @@
 # AATHEIA – Launch readiness
 
-> **Version 2 note, 29 December 2026:** the landing page described here has been replaced; see `docs/v2-landing-page.md`. Sections 1–3 describe Version 1. The price is now ₹1,499 everywhere (it was $16.16). Section 5, the missing backend, still applies in full.
+> **Version 2 note, 29 December 2026:** the landing page described here has been replaced; see `docs/v2-landing-page.md`. Sections 1–3 describe Version 1. The price is now ₹1,999 everywhere (it was $16.16). Section 5, the missing backend, still applies in full.
 
 Status as of 7 December 2026. Companion file: `docs/question-inventory.md` (every question, option and display rule).
 

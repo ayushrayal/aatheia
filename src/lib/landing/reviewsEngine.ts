@@ -23,8 +23,7 @@ export function createReviewsEngine(
   {
     calm,
     isBlocked,
-    onCurrent,
-  }: { calm: boolean; isBlocked: () => boolean; onCurrent: (index: number) => void }
+  }: { calm: boolean; isBlocked: () => boolean }
 ): ReviewsEngine {
   const viewport = find(section, '.rview');
   const list = find(section, '.rlist');
@@ -54,7 +53,6 @@ export function createReviewsEngine(
   function show() {
     const n = perView();
     cards.forEach((card, i) => card.classList.toggle('in', i >= at && i < at + n));
-    onCurrent(at % count);
   }
 
   function move(by: number) {
